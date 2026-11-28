@@ -1,0 +1,14 @@
+{
+  "seed": 20261128,
+  "company": {"ru": "Ювелирная сеть Аврора — синтетическая компания", "en": "Aurora Jewellery — Synthetic Company"},
+  "databases": {"ru": "retail_data_ru", "en": "retail_data_en"},
+  "currency": "RUB",
+  "timezone": "Europe/Moscow",
+  "start_date": "2024-01-01",
+  "end_date": "2026-11-28",
+  "stores": 12,
+  "products": 120,
+  "customers": 2400,
+  "receipts_per_store_day": 8,
+  "translation_model": "Helsinki-NLP/opus-mt-ru-en"
+}

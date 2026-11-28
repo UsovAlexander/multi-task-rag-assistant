@@ -1,0 +1,38 @@
+[
+  {
+    "question": "Выручка по подразделениям",
+    "sql": "SELECT `Код_Подразделения`, sum(`Выручка`) AS revenue\nFROM `retail_data_ru`.`Продажи`\nWHERE `Дата_Продажи` BETWEEN toDate('2024-01-01') AND toDate('2026-11-28')\nGROUP BY `Код_Подразделения` ORDER BY revenue DESC LIMIT 20",
+    "language": "ru",
+    "usage": "knowledge/few-shot; exclude equivalent questions from held-out test"
+  },
+  {
+    "question": "Наличие на последнюю дату",
+    "sql": "SELECT `Код_Подразделения`, sum(`Доступно`) AS available\nFROM `retail_data_ru`.`Остатки`\nWHERE `Дата` = (SELECT max(`Дата`) FROM `retail_data_ru`.`Остатки`)\nGROUP BY `Код_Подразделения` LIMIT 20",
+    "language": "ru",
+    "usage": "knowledge/few-shot; exclude equivalent questions from held-out test"
+  },
+  {
+    "question": "План и факт без размножения плана",
+    "sql": "SELECT s.month, s.division_id, s.actual, p.`План_Выручки` AS target,\n       s.actual / nullIf(p.`План_Выручки`, 0) AS attainment\nFROM (SELECT toStartOfMonth(`Дата_Продажи`) AS month,\n             `Код_Подразделения` AS division_id, sum(`Выручка`) AS actual\n      FROM `retail_data_ru`.`Продажи` GROUP BY month, division_id) s\nINNER JOIN `retail_data_ru`.`Планы_Продаж` p\n ON s.month=p.`Месяц` AND s.division_id=p.`Код_Подразделения`\nORDER BY s.month DESC, attainment ASC LIMIT 20",
+    "language": "ru",
+    "usage": "knowledge/few-shot; exclude equivalent questions from held-out test"
+  },
+  {
+    "question": "Чистая выручка с возвратами по дате события",
+    "sql": "SELECT sum(amount) AS net_revenue\nFROM (\n SELECT `Выручка` AS amount FROM `retail_data_ru`.`Продажи`\n WHERE `Дата_Продажи` BETWEEN toDate('2024-01-01') AND toDate('2026-11-28')\n UNION ALL\n SELECT -`Сумма_Возврата` AS amount FROM `retail_data_ru`.`Возвраты`\n WHERE `Дата_Возврата` BETWEEN toDate('2024-01-01') AND toDate('2026-11-28')\n)",
+    "language": "ru",
+    "usage": "knowledge/few-shot; exclude equivalent questions from held-out test"
+  },
+  {
+    "question": "Доля выполненных онлайн-заказов",
+    "sql": "SELECT count() AS orders, countIf(`Статус` = 'Выполнен') AS completed,\n       completed / nullIf(orders, 0) AS completion_rate\nFROM `retail_data_ru`.`Онлайн_Заказы`",
+    "language": "ru",
+    "usage": "knowledge/few-shot; exclude equivalent questions from held-out test"
+  },
+  {
+    "question": "Выручка по категориям украшений",
+    "sql": "SELECT p.`Категория`, sum(s.`Выручка`) AS revenue\nFROM `retail_data_ru`.`Продажи` s\nINNER JOIN `retail_data_ru`.`Варианты_Товаров` v ON s.`Код_SKU`=v.`Код_SKU`\nINNER JOIN `retail_data_ru`.`Справочник_Товаров` p ON v.`Код_Товара`=p.`Код_Товара`\nGROUP BY p.`Категория` ORDER BY revenue DESC LIMIT 20",
+    "language": "ru",
+    "usage": "knowledge/few-shot; exclude equivalent questions from held-out test"
+  }
+]

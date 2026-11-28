@@ -1,0 +1,1297 @@
+[
+  {
+    "logical_table": "divisions",
+    "table": "Справочник_Подразделений",
+    "database": "retail_data_ru",
+    "grain": "Одна строка на подразделение",
+    "fields": [
+      {
+        "logical_field": "division_id",
+        "name": "Код_Подразделения",
+        "type": "UInt32",
+        "description": "Уникальный ключ подразделения",
+        "reference": null
+      },
+      {
+        "logical_field": "parent_id",
+        "name": "Код_Родителя",
+        "type": "Nullable(UInt32)",
+        "description": "Родитель в организационной структуре",
+        "reference": "divisions.division_id"
+      },
+      {
+        "logical_field": "name",
+        "name": "Наименование",
+        "type": "String",
+        "description": "Название подразделения",
+        "reference": null
+      },
+      {
+        "logical_field": "kind",
+        "name": "Тип",
+        "type": "LowCardinality(String)",
+        "description": "Магазин, склад или офис",
+        "reference": null
+      },
+      {
+        "logical_field": "city",
+        "name": "Город",
+        "type": "LowCardinality(String)",
+        "description": "Город расположения",
+        "reference": null
+      },
+      {
+        "logical_field": "region",
+        "name": "Регион",
+        "type": "LowCardinality(String)",
+        "description": "Управленческий регион",
+        "reference": null
+      },
+      {
+        "logical_field": "format",
+        "name": "Формат",
+        "type": "LowCardinality(String)",
+        "description": "Торговый центр, улица, склад, офис",
+        "reference": null
+      },
+      {
+        "logical_field": "open_date",
+        "name": "Дата_Открытия",
+        "type": "Date",
+        "description": "Дата начала работы; до начала фактов",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "employees",
+    "table": "Справочник_Сотрудников",
+    "database": "retail_data_ru",
+    "grain": "Одна строка на сотрудника, текущее назначение",
+    "fields": [
+      {
+        "logical_field": "employee_id",
+        "name": "Код_Сотрудника",
+        "type": "UInt32",
+        "description": "Ключ сотрудника",
+        "reference": null
+      },
+      {
+        "logical_field": "division_id",
+        "name": "Код_Подразделения",
+        "type": "UInt32",
+        "description": "Место работы",
+        "reference": "divisions.division_id"
+      },
+      {
+        "logical_field": "full_name",
+        "name": "ФИО",
+        "type": "String",
+        "description": "Вымышленное имя, английская версия — транслитерация",
+        "reference": null
+      },
+      {
+        "logical_field": "position",
+        "name": "Должность",
+        "type": "LowCardinality(String)",
+        "description": "Должность сотрудника",
+        "reference": null
+      },
+      {
+        "logical_field": "hire_date",
+        "name": "Дата_Приема",
+        "type": "Date",
+        "description": "Дата приема до первой продажи",
+        "reference": null
+      },
+      {
+        "logical_field": "monthly_salary",
+        "name": "Месячный_Оклад",
+        "type": "Decimal(14,2)",
+        "description": "Месячный оклад в RUB, не годовой",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "suppliers",
+    "table": "Справочник_Поставщиков",
+    "database": "retail_data_ru",
+    "grain": "Одна строка на поставщика",
+    "fields": [
+      {
+        "logical_field": "supplier_id",
+        "name": "Код_Поставщика",
+        "type": "UInt32",
+        "description": "Ключ поставщика",
+        "reference": null
+      },
+      {
+        "logical_field": "name",
+        "name": "Наименование",
+        "type": "String",
+        "description": "Название вымышленной компании",
+        "reference": null
+      },
+      {
+        "logical_field": "lead_days",
+        "name": "Срок_Поставки_Дней",
+        "type": "UInt16",
+        "description": "Нормативный срок поставки в днях",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "gemstones",
+    "table": "Справочник_Вставок",
+    "database": "retail_data_ru",
+    "grain": "Одна строка на тип вставки",
+    "fields": [
+      {
+        "logical_field": "gemstone_id",
+        "name": "Код_Вставки",
+        "type": "UInt32",
+        "description": "Ключ типа вставки",
+        "reference": null
+      },
+      {
+        "logical_field": "name",
+        "name": "Наименование",
+        "type": "String",
+        "description": "Название камня",
+        "reference": null
+      },
+      {
+        "logical_field": "origin",
+        "name": "Происхождение",
+        "type": "LowCardinality(String)",
+        "description": "Природная или синтетическая вставка",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "products",
+    "table": "Справочник_Товаров",
+    "database": "retail_data_ru",
+    "grain": "Одна строка на артикул модели без размера",
+    "fields": [
+      {
+        "logical_field": "product_id",
+        "name": "Код_Товара",
+        "type": "UInt32",
+        "description": "Ключ модели",
+        "reference": null
+      },
+      {
+        "logical_field": "article",
+        "name": "Артикул",
+        "type": "String",
+        "description": "Артикул; одинаков в RU и EN",
+        "reference": null
+      },
+      {
+        "logical_field": "name",
+        "name": "Наименование",
+        "type": "String",
+        "description": "Название украшения",
+        "reference": null
+      },
+      {
+        "logical_field": "category",
+        "name": "Категория",
+        "type": "LowCardinality(String)",
+        "description": "Кольца, серьги, цепи, браслеты, подвески, броши",
+        "reference": null
+      },
+      {
+        "logical_field": "metal",
+        "name": "Металл",
+        "type": "LowCardinality(String)",
+        "description": "Материал изделия",
+        "reference": null
+      },
+      {
+        "logical_field": "fineness",
+        "name": "Проба",
+        "type": "UInt16",
+        "description": "Проба металла в тысячных долях",
+        "reference": null
+      },
+      {
+        "logical_field": "collection",
+        "name": "Коллекция",
+        "type": "LowCardinality(String)",
+        "description": "Коллекция дизайна",
+        "reference": null
+      },
+      {
+        "logical_field": "supplier_id",
+        "name": "Код_Поставщика",
+        "type": "UInt32",
+        "description": "Производитель",
+        "reference": "suppliers.supplier_id"
+      },
+      {
+        "logical_field": "gemstone_id",
+        "name": "Код_Вставки",
+        "type": "Nullable(UInt32)",
+        "description": "Тип вставки; NULL без вставок",
+        "reference": "gemstones.gemstone_id"
+      },
+      {
+        "logical_field": "stone_carat",
+        "name": "Вес_Вставок_Карат",
+        "type": "Decimal(8,3)",
+        "description": "Суммарный вес вставок модели в каратах",
+        "reference": null
+      },
+      {
+        "logical_field": "description",
+        "name": "Описание",
+        "type": "String",
+        "description": "Текст карточки товара для RAG",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "product_variants",
+    "table": "Варианты_Товаров",
+    "database": "retail_data_ru",
+    "grain": "Одна строка на артикул и размер; SKU — единица учета",
+    "fields": [
+      {
+        "logical_field": "variant_id",
+        "name": "Код_SKU",
+        "type": "UInt32",
+        "description": "Ключ размерного варианта",
+        "reference": null
+      },
+      {
+        "logical_field": "product_id",
+        "name": "Код_Товара",
+        "type": "UInt32",
+        "description": "Модель изделия",
+        "reference": "products.product_id"
+      },
+      {
+        "logical_field": "sku",
+        "name": "SKU",
+        "type": "String",
+        "description": "Уникальный код артикула и размера",
+        "reference": null
+      },
+      {
+        "logical_field": "size",
+        "name": "Размер",
+        "type": "String",
+        "description": "Размер кольца, длина в см или единый размер",
+        "reference": null
+      },
+      {
+        "logical_field": "weight_g",
+        "name": "Вес_Грамм",
+        "type": "Decimal(8,3)",
+        "description": "Расчетный вес изделия в граммах",
+        "reference": null
+      },
+      {
+        "logical_field": "list_price",
+        "name": "Розничная_Цена",
+        "type": "Decimal(14,2)",
+        "description": "Базовая цена единицы в RUB с НДС",
+        "reference": null
+      },
+      {
+        "logical_field": "unit_cost",
+        "name": "Себестоимость",
+        "type": "Decimal(14,2)",
+        "description": "Учетная себестоимость единицы RUB",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "customers",
+    "table": "Справочник_Клиентов",
+    "database": "retail_data_ru",
+    "grain": "Одна строка на клиента программы лояльности",
+    "fields": [
+      {
+        "logical_field": "customer_id",
+        "name": "Код_Клиента",
+        "type": "UInt32",
+        "description": "Ключ клиента; без телефона и email",
+        "reference": null
+      },
+      {
+        "logical_field": "alias",
+        "name": "Псевдоним",
+        "type": "String",
+        "description": "Вымышленный псевдоним клиента",
+        "reference": null
+      },
+      {
+        "logical_field": "loyalty_tier",
+        "name": "Уровень_Лояльности",
+        "type": "LowCardinality(String)",
+        "description": "Уровень лояльности",
+        "reference": null
+      },
+      {
+        "logical_field": "registered_date",
+        "name": "Дата_Регистрации",
+        "type": "Date",
+        "description": "Дата регистрации до первой покупки",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "promotions",
+    "table": "Справочник_Акций",
+    "database": "retail_data_ru",
+    "grain": "Одна строка на акцию",
+    "fields": [
+      {
+        "logical_field": "promotion_id",
+        "name": "Код_Акции",
+        "type": "UInt32",
+        "description": "Ключ акции",
+        "reference": null
+      },
+      {
+        "logical_field": "name",
+        "name": "Наименование",
+        "type": "String",
+        "description": "Название акции",
+        "reference": null
+      },
+      {
+        "logical_field": "start_date",
+        "name": "Дата_Начала",
+        "type": "Date",
+        "description": "Первый день включительно",
+        "reference": null
+      },
+      {
+        "logical_field": "end_date",
+        "name": "Дата_Окончания",
+        "type": "Date",
+        "description": "Последний день включительно",
+        "reference": null
+      },
+      {
+        "logical_field": "discount_pct",
+        "name": "Скидка_Процент",
+        "type": "UInt8",
+        "description": "Процент скидки, 0–100",
+        "reference": null
+      },
+      {
+        "logical_field": "terms",
+        "name": "Условия",
+        "type": "String",
+        "description": "Область применения; акции не суммируются",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "promotion_products",
+    "table": "Товары_Акций",
+    "database": "retail_data_ru",
+    "grain": "Одна строка на акцию и модель",
+    "fields": [
+      {
+        "logical_field": "promotion_id",
+        "name": "Код_Акции",
+        "type": "UInt32",
+        "description": "Акция",
+        "reference": "promotions.promotion_id"
+      },
+      {
+        "logical_field": "product_id",
+        "name": "Код_Товара",
+        "type": "UInt32",
+        "description": "Участвующая модель",
+        "reference": "products.product_id"
+      }
+    ]
+  },
+  {
+    "logical_table": "online_orders",
+    "table": "Онлайн_Заказы",
+    "database": "retail_data_ru",
+    "grain": "Одна строка на заказ, итоговый статус",
+    "fields": [
+      {
+        "logical_field": "order_id",
+        "name": "Код_Заказа",
+        "type": "UInt64",
+        "description": "Ключ заказа",
+        "reference": null
+      },
+      {
+        "logical_field": "created_at",
+        "name": "Дата_Создания",
+        "type": "DateTime('Europe/Moscow')",
+        "description": "Время оформления заказа",
+        "reference": null
+      },
+      {
+        "logical_field": "customer_id",
+        "name": "Код_Клиента",
+        "type": "UInt32",
+        "description": "Клиент",
+        "reference": "customers.customer_id"
+      },
+      {
+        "logical_field": "division_id",
+        "name": "Код_Подразделения",
+        "type": "UInt32",
+        "description": "Место отгрузки; склад или магазин",
+        "reference": "divisions.division_id"
+      },
+      {
+        "logical_field": "status",
+        "name": "Статус",
+        "type": "LowCardinality(String)",
+        "description": "Выполнен или отменен",
+        "reference": null
+      },
+      {
+        "logical_field": "delivery_method",
+        "name": "Способ_Получения",
+        "type": "LowCardinality(String)",
+        "description": "Самовывоз или доставка",
+        "reference": null
+      },
+      {
+        "logical_field": "order_amount",
+        "name": "Сумма_Заказа",
+        "type": "Decimal(14,2)",
+        "description": "Сумма строк со скидкой, не самостоятельная выручка",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "online_order_items",
+    "table": "Состав_Онлайн_Заказов",
+    "database": "retail_data_ru",
+    "grain": "Одна строка на позицию заказа",
+    "fields": [
+      {
+        "logical_field": "order_line_id",
+        "name": "Код_Строки_Заказа",
+        "type": "UInt64",
+        "description": "Уникальный ключ строки",
+        "reference": null
+      },
+      {
+        "logical_field": "order_id",
+        "name": "Код_Заказа",
+        "type": "UInt64",
+        "description": "Родительский заказ",
+        "reference": "online_orders.order_id"
+      },
+      {
+        "logical_field": "variant_id",
+        "name": "Код_SKU",
+        "type": "UInt32",
+        "description": "Размерный вариант",
+        "reference": "product_variants.variant_id"
+      },
+      {
+        "logical_field": "quantity",
+        "name": "Количество",
+        "type": "UInt16",
+        "description": "Заказанное количество",
+        "reference": null
+      },
+      {
+        "logical_field": "line_amount",
+        "name": "Сумма_Строки",
+        "type": "Decimal(14,2)",
+        "description": "Сумма после скидки RUB",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "receipts",
+    "table": "Чеки",
+    "database": "retail_data_ru",
+    "grain": "Одна строка на чек, не на изделие",
+    "fields": [
+      {
+        "logical_field": "receipt_id",
+        "name": "Код_Чека",
+        "type": "UInt64",
+        "description": "Ключ чека",
+        "reference": null
+      },
+      {
+        "logical_field": "sold_at",
+        "name": "Дата_Время",
+        "type": "DateTime('Europe/Moscow')",
+        "description": "Время продажи",
+        "reference": null
+      },
+      {
+        "logical_field": "division_id",
+        "name": "Код_Подразделения",
+        "type": "UInt32",
+        "description": "Место продажи/отгрузки",
+        "reference": "divisions.division_id"
+      },
+      {
+        "logical_field": "employee_id",
+        "name": "Код_Сотрудника",
+        "type": "UInt32",
+        "description": "Ответственный сотрудник подразделения",
+        "reference": "employees.employee_id"
+      },
+      {
+        "logical_field": "customer_id",
+        "name": "Код_Клиента",
+        "type": "UInt32",
+        "description": "Клиент",
+        "reference": "customers.customer_id"
+      },
+      {
+        "logical_field": "channel",
+        "name": "Канал",
+        "type": "LowCardinality(String)",
+        "description": "Магазин или онлайн",
+        "reference": null
+      },
+      {
+        "logical_field": "order_id",
+        "name": "Код_Заказа",
+        "type": "Nullable(UInt64)",
+        "description": "Онлайн-заказ; NULL для офлайна",
+        "reference": "online_orders.order_id"
+      }
+    ]
+  },
+  {
+    "logical_table": "sales",
+    "table": "Продажи",
+    "database": "retail_data_ru",
+    "grain": "Одна строка чека по SKU; возвраты отдельно",
+    "fields": [
+      {
+        "logical_field": "sale_id",
+        "name": "Код_Продажи",
+        "type": "UInt64",
+        "description": "Уникальный ключ строки продажи",
+        "reference": null
+      },
+      {
+        "logical_field": "receipt_id",
+        "name": "Код_Чека",
+        "type": "UInt64",
+        "description": "Родительский чек",
+        "reference": "receipts.receipt_id"
+      },
+      {
+        "logical_field": "sale_date",
+        "name": "Дата_Продажи",
+        "type": "Date",
+        "description": "Бизнес-дата продажи",
+        "reference": null
+      },
+      {
+        "logical_field": "division_id",
+        "name": "Код_Подразделения",
+        "type": "UInt32",
+        "description": "Подразделение продажи, включая склад для доставки",
+        "reference": "divisions.division_id"
+      },
+      {
+        "logical_field": "employee_id",
+        "name": "Код_Сотрудника",
+        "type": "UInt32",
+        "description": "Ответственный сотрудник",
+        "reference": "employees.employee_id"
+      },
+      {
+        "logical_field": "variant_id",
+        "name": "Код_SKU",
+        "type": "UInt32",
+        "description": "Товар и размер через SKU",
+        "reference": "product_variants.variant_id"
+      },
+      {
+        "logical_field": "promotion_id",
+        "name": "Код_Акции",
+        "type": "Nullable(UInt32)",
+        "description": "Примененная акция; не суммируется с другой",
+        "reference": "promotions.promotion_id"
+      },
+      {
+        "logical_field": "quantity",
+        "name": "Количество",
+        "type": "UInt16",
+        "description": "Положительное проданное количество",
+        "reference": null
+      },
+      {
+        "logical_field": "unit_price",
+        "name": "Цена_До_Скидки",
+        "type": "Decimal(14,2)",
+        "description": "Цена единицы до скидки",
+        "reference": null
+      },
+      {
+        "logical_field": "discount_amount",
+        "name": "Сумма_Скидки",
+        "type": "Decimal(14,2)",
+        "description": "Скидка всей строки RUB",
+        "reference": null
+      },
+      {
+        "logical_field": "revenue",
+        "name": "Выручка",
+        "type": "Decimal(14,2)",
+        "description": "quantity × unit_price − discount_amount, RUB с НДС",
+        "reference": null
+      },
+      {
+        "logical_field": "cost_amount",
+        "name": "Себестоимость_Строки",
+        "type": "Decimal(14,2)",
+        "description": "Себестоимость всей строки RUB",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "returns",
+    "table": "Возвраты",
+    "database": "retail_data_ru",
+    "grain": "Одна строка на возврат строки продажи; не более одного",
+    "fields": [
+      {
+        "logical_field": "return_id",
+        "name": "Код_Возврата",
+        "type": "UInt64",
+        "description": "Ключ возврата",
+        "reference": null
+      },
+      {
+        "logical_field": "sale_id",
+        "name": "Код_Продажи",
+        "type": "UInt64",
+        "description": "Исходная строка продажи",
+        "reference": "sales.sale_id"
+      },
+      {
+        "logical_field": "return_date",
+        "name": "Дата_Возврата",
+        "type": "Date",
+        "description": "Дата не раньше продажи",
+        "reference": null
+      },
+      {
+        "logical_field": "division_id",
+        "name": "Код_Подразделения",
+        "type": "UInt32",
+        "description": "Подразделение возврата",
+        "reference": "divisions.division_id"
+      },
+      {
+        "logical_field": "variant_id",
+        "name": "Код_SKU",
+        "type": "UInt32",
+        "description": "Возвращенный вариант",
+        "reference": "product_variants.variant_id"
+      },
+      {
+        "logical_field": "quantity",
+        "name": "Количество",
+        "type": "UInt16",
+        "description": "Количество, положительное",
+        "reference": null
+      },
+      {
+        "logical_field": "refund_amount",
+        "name": "Сумма_Возврата",
+        "type": "Decimal(14,2)",
+        "description": "Возвращенная сумма после исходной скидки",
+        "reference": null
+      },
+      {
+        "logical_field": "cost_amount",
+        "name": "Себестоимость_Возврата",
+        "type": "Decimal(14,2)",
+        "description": "Возвращенная себестоимость",
+        "reference": null
+      },
+      {
+        "logical_field": "reason",
+        "name": "Причина",
+        "type": "LowCardinality(String)",
+        "description": "Синтетическая причина; не юридический регламент",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "stock_movements",
+    "table": "Движения_Товаров",
+    "database": "retail_data_ru",
+    "grain": "Одна строка на изменение SKU в подразделении",
+    "fields": [
+      {
+        "logical_field": "movement_id",
+        "name": "Код_Движения",
+        "type": "UInt64",
+        "description": "Ключ движения",
+        "reference": null
+      },
+      {
+        "logical_field": "movement_date",
+        "name": "Дата",
+        "type": "Date",
+        "description": "Бизнес-дата движения",
+        "reference": null
+      },
+      {
+        "logical_field": "division_id",
+        "name": "Код_Подразделения",
+        "type": "UInt32",
+        "description": "Место хранения",
+        "reference": "divisions.division_id"
+      },
+      {
+        "logical_field": "variant_id",
+        "name": "Код_SKU",
+        "type": "UInt32",
+        "description": "Размерный вариант",
+        "reference": "product_variants.variant_id"
+      },
+      {
+        "logical_field": "kind",
+        "name": "Вид_Движения",
+        "type": "LowCardinality(String)",
+        "description": "Начальное наличие, поставка, перемещение, продажа, возврат",
+        "reference": null
+      },
+      {
+        "logical_field": "quantity_delta",
+        "name": "Изменение_Количества",
+        "type": "Int32",
+        "description": "Подписанное изменение; расход отрицательный",
+        "reference": null
+      },
+      {
+        "logical_field": "reference_id",
+        "name": "Код_Основания",
+        "type": "UInt64",
+        "description": "sale_id/return_id/transfer_id; 0 для начального наличия",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "inventory",
+    "table": "Остатки",
+    "database": "retail_data_ru",
+    "grain": "Дата × подразделение хранения × SKU; включает нулевые остатки",
+    "fields": [
+      {
+        "logical_field": "snapshot_date",
+        "name": "Дата",
+        "type": "Date",
+        "description": "Снимок на конец дня, не суммировать по датам",
+        "reference": null
+      },
+      {
+        "logical_field": "division_id",
+        "name": "Код_Подразделения",
+        "type": "UInt32",
+        "description": "Магазин или основной склад, не офис",
+        "reference": "divisions.division_id"
+      },
+      {
+        "logical_field": "variant_id",
+        "name": "Код_SKU",
+        "type": "UInt32",
+        "description": "Артикул и размер через Варианты_Товаров",
+        "reference": "product_variants.variant_id"
+      },
+      {
+        "logical_field": "on_hand",
+        "name": "В_Наличии",
+        "type": "Int32",
+        "description": "Физическое наличие, всегда >= 0",
+        "reference": null
+      },
+      {
+        "logical_field": "reserved",
+        "name": "В_Резерве",
+        "type": "UInt16",
+        "description": "В модели все заказы завершены к концу дня, поэтому 0",
+        "reference": null
+      },
+      {
+        "logical_field": "available",
+        "name": "Доступно",
+        "type": "Int32",
+        "description": "on_hand − reserved",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "sales_plans",
+    "table": "Планы_Продаж",
+    "database": "retail_data_ru",
+    "grain": "Месяц × подразделение продажи",
+    "fields": [
+      {
+        "logical_field": "month",
+        "name": "Месяц",
+        "type": "Date",
+        "description": "Первый день месяца",
+        "reference": null
+      },
+      {
+        "logical_field": "division_id",
+        "name": "Код_Подразделения",
+        "type": "UInt32",
+        "description": "Подразделение",
+        "reference": "divisions.division_id"
+      },
+      {
+        "logical_field": "revenue_target",
+        "name": "План_Выручки",
+        "type": "Decimal(16,2)",
+        "description": "План выручки до возвратов RUB",
+        "reference": null
+      },
+      {
+        "logical_field": "receipt_target",
+        "name": "План_Чеков",
+        "type": "UInt32",
+        "description": "План числа завершенных чеков",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "store_traffic",
+    "table": "Посещаемость",
+    "database": "retail_data_ru",
+    "grain": "Одна строка на магазин и день",
+    "fields": [
+      {
+        "logical_field": "visit_date",
+        "name": "Дата",
+        "type": "Date",
+        "description": "Бизнес-дата",
+        "reference": null
+      },
+      {
+        "logical_field": "division_id",
+        "name": "Код_Подразделения",
+        "type": "UInt32",
+        "description": "Физический магазин",
+        "reference": "divisions.division_id"
+      },
+      {
+        "logical_field": "visitors",
+        "name": "Посетители",
+        "type": "UInt32",
+        "description": "Число визитов, не уникальных людей",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "customer_reviews",
+    "table": "Отзывы_клиентов",
+    "database": "retail_data_ru",
+    "grain": "Один отзыв о выполненной покупке",
+    "fields": [
+      {
+        "logical_field": "review_id",
+        "name": "Код_Отзыва",
+        "type": "UInt64",
+        "description": "Ключ отзыва",
+        "reference": null
+      },
+      {
+        "logical_field": "receipt_id",
+        "name": "Код_Чека",
+        "type": "UInt64",
+        "description": "Выполненная покупка",
+        "reference": "receipts.receipt_id"
+      },
+      {
+        "logical_field": "review_date",
+        "name": "Дата_Отзыва",
+        "type": "Date",
+        "description": "Дата отзыва не раньше покупки",
+        "reference": null
+      },
+      {
+        "logical_field": "division_id",
+        "name": "Код_Подразделения",
+        "type": "UInt32",
+        "description": "Оцениваемое подразделение",
+        "reference": "divisions.division_id"
+      },
+      {
+        "logical_field": "customer_id",
+        "name": "Код_Клиента",
+        "type": "UInt32",
+        "description": "Автор отзыва",
+        "reference": "customers.customer_id"
+      },
+      {
+        "logical_field": "rating",
+        "name": "Оценка",
+        "type": "UInt8",
+        "description": "Оценка 1–5",
+        "reference": null
+      },
+      {
+        "logical_field": "topic",
+        "name": "Тема",
+        "type": "LowCardinality(String)",
+        "description": "Контрольная тема для экспериментов по текстам",
+        "reference": null
+      },
+      {
+        "logical_field": "text",
+        "name": "Текст",
+        "type": "String",
+        "description": "Синтетический текст с одинаковым смыслом RU/EN",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "hh_vacancies",
+    "table": "hh_vacancies",
+    "database": "retail_data_ru",
+    "grain": "Одна исходная запись; ID могут повторяться",
+    "fields": [
+      {
+        "logical_field": "id",
+        "name": "id",
+        "type": "String",
+        "description": "Идентификатор источника; повторы строк допускаются",
+        "reference": null
+      },
+      {
+        "logical_field": "name",
+        "name": "name",
+        "type": "Nullable(String)",
+        "description": "Название вакансии",
+        "reference": null
+      },
+      {
+        "logical_field": "area",
+        "name": "area",
+        "type": "Nullable(String)",
+        "description": "Населенный пункт вакансии в исходном представлении",
+        "reference": null
+      },
+      {
+        "logical_field": "url",
+        "name": "url",
+        "type": "Nullable(String)",
+        "description": "Технический URL источника, сохраняется без перевода",
+        "reference": null
+      },
+      {
+        "logical_field": "alternate_url",
+        "name": "alternate_url",
+        "type": "Nullable(String)",
+        "description": "Публичный URL вакансии, сохраняется без перевода",
+        "reference": null
+      },
+      {
+        "logical_field": "requirement",
+        "name": "requirement",
+        "type": "Nullable(String)",
+        "description": "Требования к кандидату; возможна HTML-разметка",
+        "reference": null
+      },
+      {
+        "logical_field": "responsibility",
+        "name": "responsibility",
+        "type": "Nullable(String)",
+        "description": "Должностные обязанности; возможна HTML-разметка",
+        "reference": null
+      },
+      {
+        "logical_field": "description",
+        "name": "description",
+        "type": "Nullable(String)",
+        "description": "Полное описание вакансии; HTML-теги сохраняются",
+        "reference": null
+      },
+      {
+        "logical_field": "employer",
+        "name": "employer",
+        "type": "Nullable(String)",
+        "description": "Название работодателя из источника",
+        "reference": null
+      },
+      {
+        "logical_field": "experience",
+        "name": "experience",
+        "type": "Nullable(String)",
+        "description": "Текстовое требование к опыту работы",
+        "reference": null
+      },
+      {
+        "logical_field": "employment",
+        "name": "employment",
+        "type": "Nullable(String)",
+        "description": "Тип занятости в исходном представлении",
+        "reference": null
+      },
+      {
+        "logical_field": "schedule",
+        "name": "schedule",
+        "type": "Nullable(String)",
+        "description": "Режим или график работы",
+        "reference": null
+      },
+      {
+        "logical_field": "published_at",
+        "name": "published_at",
+        "type": "Nullable(DateTime)",
+        "description": "Время публикации вакансии в источнике, если известно",
+        "reference": null
+      },
+      {
+        "logical_field": "created_at",
+        "name": "created_at",
+        "type": "Nullable(DateTime)",
+        "description": "Время создания вакансии в источнике, если известно",
+        "reference": null
+      },
+      {
+        "logical_field": "salary_from",
+        "name": "salary_from",
+        "type": "Nullable(Float64)",
+        "description": "Нижняя граница зарплаты в salary_currency; NULL если неизвестна",
+        "reference": null
+      },
+      {
+        "logical_field": "salary_to",
+        "name": "salary_to",
+        "type": "Nullable(Float64)",
+        "description": "Верхняя граница зарплаты в salary_currency; NULL если неизвестна",
+        "reference": null
+      },
+      {
+        "logical_field": "salary_currency",
+        "name": "salary_currency",
+        "type": "Nullable(String)",
+        "description": "Исходный код валюты зарплаты; не обязательно RUB",
+        "reference": null
+      },
+      {
+        "logical_field": "salary_gross",
+        "name": "salary_gross",
+        "type": "Nullable(Bool)",
+        "description": "TRUE — сумма до налогов, FALSE — после; NULL — неизвестно",
+        "reference": null
+      },
+      {
+        "logical_field": "search_query",
+        "name": "search_query",
+        "type": "Nullable(String)",
+        "description": "Поисковая фраза, использованная при сборе записи",
+        "reference": null
+      },
+      {
+        "logical_field": "area_id",
+        "name": "area_id",
+        "type": "Nullable(Int32)",
+        "description": "Технический код населенного пункта в источнике",
+        "reference": null
+      },
+      {
+        "logical_field": "parsed_date",
+        "name": "parsed_date",
+        "type": "DateTime",
+        "description": "Время сбора записи; не дата публикации и не актуальность вакансии",
+        "reference": null
+      },
+      {
+        "logical_field": "source",
+        "name": "source",
+        "type": "Nullable(String)",
+        "description": "Техническая метка происхождения; без перевода",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "hh_resumes",
+    "table": "hh_resumes",
+    "database": "retail_data_ru",
+    "grain": "Одна исходная запись; ID могут повторяться",
+    "fields": [
+      {
+        "logical_field": "id",
+        "name": "id",
+        "type": "String",
+        "description": "Идентификатор источника; повторы строк допускаются",
+        "reference": null
+      },
+      {
+        "logical_field": "title",
+        "name": "title",
+        "type": "Nullable(String)",
+        "description": "Название резюме или желаемой должности",
+        "reference": null
+      },
+      {
+        "logical_field": "url",
+        "name": "url",
+        "type": "Nullable(String)",
+        "description": "Технический URL источника, сохраняется без перевода",
+        "reference": null
+      },
+      {
+        "logical_field": "specialization",
+        "name": "specialization",
+        "type": "Array(Nullable(String))",
+        "description": "Массив специализаций; элементы могут быть NULL",
+        "reference": null
+      },
+      {
+        "logical_field": "last_company",
+        "name": "last_company",
+        "type": "Nullable(String)",
+        "description": "Последняя указанная компания",
+        "reference": null
+      },
+      {
+        "logical_field": "last_position",
+        "name": "last_position",
+        "type": "Nullable(String)",
+        "description": "Последняя указанная должность",
+        "reference": null
+      },
+      {
+        "logical_field": "last_experience_description",
+        "name": "last_experience_description",
+        "type": "Nullable(String)",
+        "description": "Описание последнего опыта работы; может содержать персональные сведения",
+        "reference": null
+      },
+      {
+        "logical_field": "last_company_experience_period",
+        "name": "last_company_experience_period",
+        "type": "Nullable(String)",
+        "description": "Текст периода работы в последней компании, не числовой стаж",
+        "reference": null
+      },
+      {
+        "logical_field": "skills",
+        "name": "skills",
+        "type": "Array(String)",
+        "description": "Массив навыков; технические термины без кириллицы сохраняются",
+        "reference": null
+      },
+      {
+        "logical_field": "education",
+        "name": "education",
+        "type": "Array(String)",
+        "description": "Массив сведений об образовании",
+        "reference": null
+      },
+      {
+        "logical_field": "courses",
+        "name": "courses",
+        "type": "Array(String)",
+        "description": "Массив курсов и дополнительного обучения",
+        "reference": null
+      },
+      {
+        "logical_field": "salary",
+        "name": "salary",
+        "type": "Nullable(String)",
+        "description": "Исходное текстовое ожидание зарплаты; не приводить к числу без разбора",
+        "reference": null
+      },
+      {
+        "logical_field": "age",
+        "name": "age",
+        "type": "Nullable(Int32)",
+        "description": "Возраст из источника; не используется как критерий ранжирования",
+        "reference": null
+      },
+      {
+        "logical_field": "total_experience",
+        "name": "total_experience",
+        "type": "Nullable(String)",
+        "description": "Исходное текстовое описание общего опыта",
+        "reference": null
+      },
+      {
+        "logical_field": "experience_months",
+        "name": "experience_months",
+        "type": "Nullable(Int32)",
+        "description": "Общий опыт в месяцах, если указан; NULL не равно нулю",
+        "reference": null
+      },
+      {
+        "logical_field": "location",
+        "name": "location",
+        "type": "Nullable(String)",
+        "description": "Местоположение кандидата в источнике",
+        "reference": null
+      },
+      {
+        "logical_field": "gender",
+        "name": "gender",
+        "type": "Nullable(String)",
+        "description": "Исходное поле пола; не используется как критерий ранжирования",
+        "reference": null
+      },
+      {
+        "logical_field": "applicant_status",
+        "name": "applicant_status",
+        "type": "Nullable(String)",
+        "description": "Статус поиска работы на момент сбора",
+        "reference": null
+      },
+      {
+        "logical_field": "search_query",
+        "name": "search_query",
+        "type": "Nullable(String)",
+        "description": "Поисковая фраза, использованная при сборе записи",
+        "reference": null
+      },
+      {
+        "logical_field": "parsed_date",
+        "name": "parsed_date",
+        "type": "DateTime",
+        "description": "Время сбора записи; не дата публикации и не актуальность вакансии",
+        "reference": null
+      },
+      {
+        "logical_field": "source",
+        "name": "source",
+        "type": "Nullable(String)",
+        "description": "Техническая метка происхождения; без перевода",
+        "reference": null
+      }
+    ]
+  }
+]

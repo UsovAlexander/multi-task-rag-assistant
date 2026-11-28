@@ -1,0 +1,1297 @@
+[
+  {
+    "logical_table": "divisions",
+    "table": "divisions",
+    "database": "retail_data_en",
+    "grain": "One row per division",
+    "fields": [
+      {
+        "logical_field": "division_id",
+        "name": "division_id",
+        "type": "UInt32",
+        "description": "Unique division key",
+        "reference": null
+      },
+      {
+        "logical_field": "parent_id",
+        "name": "parent_id",
+        "type": "Nullable(UInt32)",
+        "description": "Parent in the organisation hierarchy",
+        "reference": "divisions.division_id"
+      },
+      {
+        "logical_field": "name",
+        "name": "name",
+        "type": "String",
+        "description": "Division name",
+        "reference": null
+      },
+      {
+        "logical_field": "kind",
+        "name": "kind",
+        "type": "LowCardinality(String)",
+        "description": "Store, warehouse or office",
+        "reference": null
+      },
+      {
+        "logical_field": "city",
+        "name": "city",
+        "type": "LowCardinality(String)",
+        "description": "Location city",
+        "reference": null
+      },
+      {
+        "logical_field": "region",
+        "name": "region",
+        "type": "LowCardinality(String)",
+        "description": "Management region",
+        "reference": null
+      },
+      {
+        "logical_field": "format",
+        "name": "format",
+        "type": "LowCardinality(String)",
+        "description": "Mall, high street, warehouse or office",
+        "reference": null
+      },
+      {
+        "logical_field": "open_date",
+        "name": "open_date",
+        "type": "Date",
+        "description": "Opening date; precedes facts",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "employees",
+    "table": "employees",
+    "database": "retail_data_en",
+    "grain": "One row per employee, current assignment",
+    "fields": [
+      {
+        "logical_field": "employee_id",
+        "name": "employee_id",
+        "type": "UInt32",
+        "description": "Employee key",
+        "reference": null
+      },
+      {
+        "logical_field": "division_id",
+        "name": "division_id",
+        "type": "UInt32",
+        "description": "Assigned division",
+        "reference": "divisions.division_id"
+      },
+      {
+        "logical_field": "full_name",
+        "name": "full_name",
+        "type": "String",
+        "description": "Fictional name, transliterated in English",
+        "reference": null
+      },
+      {
+        "logical_field": "position",
+        "name": "position",
+        "type": "LowCardinality(String)",
+        "description": "Employee position",
+        "reference": null
+      },
+      {
+        "logical_field": "hire_date",
+        "name": "hire_date",
+        "type": "Date",
+        "description": "Hire date before first sale",
+        "reference": null
+      },
+      {
+        "logical_field": "monthly_salary",
+        "name": "monthly_salary",
+        "type": "Decimal(14,2)",
+        "description": "Monthly salary in RUB, not annual",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "suppliers",
+    "table": "suppliers",
+    "database": "retail_data_en",
+    "grain": "One row per supplier",
+    "fields": [
+      {
+        "logical_field": "supplier_id",
+        "name": "supplier_id",
+        "type": "UInt32",
+        "description": "Supplier key",
+        "reference": null
+      },
+      {
+        "logical_field": "name",
+        "name": "name",
+        "type": "String",
+        "description": "Fictional company name",
+        "reference": null
+      },
+      {
+        "logical_field": "lead_days",
+        "name": "lead_days",
+        "type": "UInt16",
+        "description": "Standard replenishment lead time in days",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "gemstones",
+    "table": "gemstones",
+    "database": "retail_data_en",
+    "grain": "One row per gemstone type",
+    "fields": [
+      {
+        "logical_field": "gemstone_id",
+        "name": "gemstone_id",
+        "type": "UInt32",
+        "description": "Gemstone type key",
+        "reference": null
+      },
+      {
+        "logical_field": "name",
+        "name": "name",
+        "type": "String",
+        "description": "Gemstone name",
+        "reference": null
+      },
+      {
+        "logical_field": "origin",
+        "name": "origin",
+        "type": "LowCardinality(String)",
+        "description": "Natural or synthetic stone",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "products",
+    "table": "products",
+    "database": "retail_data_en",
+    "grain": "One row per design article, excluding size",
+    "fields": [
+      {
+        "logical_field": "product_id",
+        "name": "product_id",
+        "type": "UInt32",
+        "description": "Design key",
+        "reference": null
+      },
+      {
+        "logical_field": "article",
+        "name": "article",
+        "type": "String",
+        "description": "Article code; identical in RU and EN",
+        "reference": null
+      },
+      {
+        "logical_field": "name",
+        "name": "name",
+        "type": "String",
+        "description": "Jewellery name",
+        "reference": null
+      },
+      {
+        "logical_field": "category",
+        "name": "category",
+        "type": "LowCardinality(String)",
+        "description": "Rings, earrings, chains, bracelets, pendants, brooches",
+        "reference": null
+      },
+      {
+        "logical_field": "metal",
+        "name": "metal",
+        "type": "LowCardinality(String)",
+        "description": "Precious metal",
+        "reference": null
+      },
+      {
+        "logical_field": "fineness",
+        "name": "fineness",
+        "type": "UInt16",
+        "description": "Metal fineness in parts per thousand",
+        "reference": null
+      },
+      {
+        "logical_field": "collection",
+        "name": "collection",
+        "type": "LowCardinality(String)",
+        "description": "Design collection",
+        "reference": null
+      },
+      {
+        "logical_field": "supplier_id",
+        "name": "supplier_id",
+        "type": "UInt32",
+        "description": "Manufacturer",
+        "reference": "suppliers.supplier_id"
+      },
+      {
+        "logical_field": "gemstone_id",
+        "name": "gemstone_id",
+        "type": "Nullable(UInt32)",
+        "description": "Stone type; NULL means no stones",
+        "reference": "gemstones.gemstone_id"
+      },
+      {
+        "logical_field": "stone_carat",
+        "name": "stone_carat",
+        "type": "Decimal(8,3)",
+        "description": "Total design gemstone weight in carats",
+        "reference": null
+      },
+      {
+        "logical_field": "description",
+        "name": "description",
+        "type": "String",
+        "description": "Product card text for RAG",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "product_variants",
+    "table": "product_variants",
+    "database": "retail_data_en",
+    "grain": "One row per article and size; SKU is the stock unit",
+    "fields": [
+      {
+        "logical_field": "variant_id",
+        "name": "variant_id",
+        "type": "UInt32",
+        "description": "Size variant key",
+        "reference": null
+      },
+      {
+        "logical_field": "product_id",
+        "name": "product_id",
+        "type": "UInt32",
+        "description": "Product design",
+        "reference": "products.product_id"
+      },
+      {
+        "logical_field": "sku",
+        "name": "sku",
+        "type": "String",
+        "description": "Unique article-and-size code",
+        "reference": null
+      },
+      {
+        "logical_field": "size",
+        "name": "size",
+        "type": "String",
+        "description": "Ring size, length in cm or one size",
+        "reference": null
+      },
+      {
+        "logical_field": "weight_g",
+        "name": "weight_g",
+        "type": "Decimal(8,3)",
+        "description": "Nominal item weight in grams",
+        "reference": null
+      },
+      {
+        "logical_field": "list_price",
+        "name": "list_price",
+        "type": "Decimal(14,2)",
+        "description": "Base unit price in RUB, VAT included",
+        "reference": null
+      },
+      {
+        "logical_field": "unit_cost",
+        "name": "unit_cost",
+        "type": "Decimal(14,2)",
+        "description": "Unit accounting cost in RUB",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "customers",
+    "table": "customers",
+    "database": "retail_data_en",
+    "grain": "One row per loyalty customer",
+    "fields": [
+      {
+        "logical_field": "customer_id",
+        "name": "customer_id",
+        "type": "UInt32",
+        "description": "Customer key; no phone or email",
+        "reference": null
+      },
+      {
+        "logical_field": "alias",
+        "name": "alias",
+        "type": "String",
+        "description": "Fictional customer alias",
+        "reference": null
+      },
+      {
+        "logical_field": "loyalty_tier",
+        "name": "loyalty_tier",
+        "type": "LowCardinality(String)",
+        "description": "Loyalty tier",
+        "reference": null
+      },
+      {
+        "logical_field": "registered_date",
+        "name": "registered_date",
+        "type": "Date",
+        "description": "Registration before first purchase",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "promotions",
+    "table": "promotions",
+    "database": "retail_data_en",
+    "grain": "One row per promotion",
+    "fields": [
+      {
+        "logical_field": "promotion_id",
+        "name": "promotion_id",
+        "type": "UInt32",
+        "description": "Promotion key",
+        "reference": null
+      },
+      {
+        "logical_field": "name",
+        "name": "name",
+        "type": "String",
+        "description": "Promotion name",
+        "reference": null
+      },
+      {
+        "logical_field": "start_date",
+        "name": "start_date",
+        "type": "Date",
+        "description": "First day inclusive",
+        "reference": null
+      },
+      {
+        "logical_field": "end_date",
+        "name": "end_date",
+        "type": "Date",
+        "description": "Last day inclusive",
+        "reference": null
+      },
+      {
+        "logical_field": "discount_pct",
+        "name": "discount_pct",
+        "type": "UInt8",
+        "description": "Discount percentage, 0–100",
+        "reference": null
+      },
+      {
+        "logical_field": "terms",
+        "name": "terms",
+        "type": "String",
+        "description": "Eligibility; promotions do not stack",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "promotion_products",
+    "table": "promotion_products",
+    "database": "retail_data_en",
+    "grain": "One row per promotion and design",
+    "fields": [
+      {
+        "logical_field": "promotion_id",
+        "name": "promotion_id",
+        "type": "UInt32",
+        "description": "Promotion",
+        "reference": "promotions.promotion_id"
+      },
+      {
+        "logical_field": "product_id",
+        "name": "product_id",
+        "type": "UInt32",
+        "description": "Eligible design",
+        "reference": "products.product_id"
+      }
+    ]
+  },
+  {
+    "logical_table": "online_orders",
+    "table": "online_orders",
+    "database": "retail_data_en",
+    "grain": "One row per order, final status",
+    "fields": [
+      {
+        "logical_field": "order_id",
+        "name": "order_id",
+        "type": "UInt64",
+        "description": "Order key",
+        "reference": null
+      },
+      {
+        "logical_field": "created_at",
+        "name": "created_at",
+        "type": "DateTime('Europe/Moscow')",
+        "description": "Order placement timestamp",
+        "reference": null
+      },
+      {
+        "logical_field": "customer_id",
+        "name": "customer_id",
+        "type": "UInt32",
+        "description": "Customer",
+        "reference": "customers.customer_id"
+      },
+      {
+        "logical_field": "division_id",
+        "name": "division_id",
+        "type": "UInt32",
+        "description": "Fulfilment warehouse or store",
+        "reference": "divisions.division_id"
+      },
+      {
+        "logical_field": "status",
+        "name": "status",
+        "type": "LowCardinality(String)",
+        "description": "Completed or cancelled",
+        "reference": null
+      },
+      {
+        "logical_field": "delivery_method",
+        "name": "delivery_method",
+        "type": "LowCardinality(String)",
+        "description": "Pickup or delivery",
+        "reference": null
+      },
+      {
+        "logical_field": "order_amount",
+        "name": "order_amount",
+        "type": "Decimal(14,2)",
+        "description": "Discounted item total; not additive revenue",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "online_order_items",
+    "table": "online_order_items",
+    "database": "retail_data_en",
+    "grain": "One row per order line",
+    "fields": [
+      {
+        "logical_field": "order_line_id",
+        "name": "order_line_id",
+        "type": "UInt64",
+        "description": "Unique order line key",
+        "reference": null
+      },
+      {
+        "logical_field": "order_id",
+        "name": "order_id",
+        "type": "UInt64",
+        "description": "Parent order",
+        "reference": "online_orders.order_id"
+      },
+      {
+        "logical_field": "variant_id",
+        "name": "variant_id",
+        "type": "UInt32",
+        "description": "Size variant",
+        "reference": "product_variants.variant_id"
+      },
+      {
+        "logical_field": "quantity",
+        "name": "quantity",
+        "type": "UInt16",
+        "description": "Ordered quantity",
+        "reference": null
+      },
+      {
+        "logical_field": "line_amount",
+        "name": "line_amount",
+        "type": "Decimal(14,2)",
+        "description": "Discounted line amount RUB",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "receipts",
+    "table": "receipts",
+    "database": "retail_data_en",
+    "grain": "One row per receipt, not per item",
+    "fields": [
+      {
+        "logical_field": "receipt_id",
+        "name": "receipt_id",
+        "type": "UInt64",
+        "description": "Receipt key",
+        "reference": null
+      },
+      {
+        "logical_field": "sold_at",
+        "name": "sold_at",
+        "type": "DateTime('Europe/Moscow')",
+        "description": "Sale timestamp",
+        "reference": null
+      },
+      {
+        "logical_field": "division_id",
+        "name": "division_id",
+        "type": "UInt32",
+        "description": "Selling or fulfilment division",
+        "reference": "divisions.division_id"
+      },
+      {
+        "logical_field": "employee_id",
+        "name": "employee_id",
+        "type": "UInt32",
+        "description": "Responsible division employee",
+        "reference": "employees.employee_id"
+      },
+      {
+        "logical_field": "customer_id",
+        "name": "customer_id",
+        "type": "UInt32",
+        "description": "Customer",
+        "reference": "customers.customer_id"
+      },
+      {
+        "logical_field": "channel",
+        "name": "channel",
+        "type": "LowCardinality(String)",
+        "description": "Store or online",
+        "reference": null
+      },
+      {
+        "logical_field": "order_id",
+        "name": "order_id",
+        "type": "Nullable(UInt64)",
+        "description": "Online order; NULL for offline",
+        "reference": "online_orders.order_id"
+      }
+    ]
+  },
+  {
+    "logical_table": "sales",
+    "table": "sales",
+    "database": "retail_data_en",
+    "grain": "One receipt line per SKU; returns stored separately",
+    "fields": [
+      {
+        "logical_field": "sale_id",
+        "name": "sale_id",
+        "type": "UInt64",
+        "description": "Unique sale line key",
+        "reference": null
+      },
+      {
+        "logical_field": "receipt_id",
+        "name": "receipt_id",
+        "type": "UInt64",
+        "description": "Parent receipt",
+        "reference": "receipts.receipt_id"
+      },
+      {
+        "logical_field": "sale_date",
+        "name": "sale_date",
+        "type": "Date",
+        "description": "Business date of sale",
+        "reference": null
+      },
+      {
+        "logical_field": "division_id",
+        "name": "division_id",
+        "type": "UInt32",
+        "description": "Selling division; warehouse for delivery",
+        "reference": "divisions.division_id"
+      },
+      {
+        "logical_field": "employee_id",
+        "name": "employee_id",
+        "type": "UInt32",
+        "description": "Responsible employee",
+        "reference": "employees.employee_id"
+      },
+      {
+        "logical_field": "variant_id",
+        "name": "variant_id",
+        "type": "UInt32",
+        "description": "Product and size via SKU",
+        "reference": "product_variants.variant_id"
+      },
+      {
+        "logical_field": "promotion_id",
+        "name": "promotion_id",
+        "type": "Nullable(UInt32)",
+        "description": "Applied promotion; no stacking",
+        "reference": "promotions.promotion_id"
+      },
+      {
+        "logical_field": "quantity",
+        "name": "quantity",
+        "type": "UInt16",
+        "description": "Positive quantity sold",
+        "reference": null
+      },
+      {
+        "logical_field": "unit_price",
+        "name": "unit_price",
+        "type": "Decimal(14,2)",
+        "description": "Pre-discount unit price",
+        "reference": null
+      },
+      {
+        "logical_field": "discount_amount",
+        "name": "discount_amount",
+        "type": "Decimal(14,2)",
+        "description": "Discount for the entire line RUB",
+        "reference": null
+      },
+      {
+        "logical_field": "revenue",
+        "name": "revenue",
+        "type": "Decimal(14,2)",
+        "description": "quantity × unit_price − discount_amount, RUB including VAT",
+        "reference": null
+      },
+      {
+        "logical_field": "cost_amount",
+        "name": "cost_amount",
+        "type": "Decimal(14,2)",
+        "description": "Cost of the entire line RUB",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "returns",
+    "table": "returns",
+    "database": "retail_data_en",
+    "grain": "One return per sale line at most",
+    "fields": [
+      {
+        "logical_field": "return_id",
+        "name": "return_id",
+        "type": "UInt64",
+        "description": "Return key",
+        "reference": null
+      },
+      {
+        "logical_field": "sale_id",
+        "name": "sale_id",
+        "type": "UInt64",
+        "description": "Original sale line",
+        "reference": "sales.sale_id"
+      },
+      {
+        "logical_field": "return_date",
+        "name": "return_date",
+        "type": "Date",
+        "description": "Date on or after sale",
+        "reference": null
+      },
+      {
+        "logical_field": "division_id",
+        "name": "division_id",
+        "type": "UInt32",
+        "description": "Receiving division",
+        "reference": "divisions.division_id"
+      },
+      {
+        "logical_field": "variant_id",
+        "name": "variant_id",
+        "type": "UInt32",
+        "description": "Returned variant",
+        "reference": "product_variants.variant_id"
+      },
+      {
+        "logical_field": "quantity",
+        "name": "quantity",
+        "type": "UInt16",
+        "description": "Positive returned quantity",
+        "reference": null
+      },
+      {
+        "logical_field": "refund_amount",
+        "name": "refund_amount",
+        "type": "Decimal(14,2)",
+        "description": "Refund after original discount",
+        "reference": null
+      },
+      {
+        "logical_field": "cost_amount",
+        "name": "cost_amount",
+        "type": "Decimal(14,2)",
+        "description": "Reversed cost",
+        "reference": null
+      },
+      {
+        "logical_field": "reason",
+        "name": "reason",
+        "type": "LowCardinality(String)",
+        "description": "Synthetic reason; not a legal policy",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "stock_movements",
+    "table": "stock_movements",
+    "database": "retail_data_en",
+    "grain": "One signed SKU change in a division",
+    "fields": [
+      {
+        "logical_field": "movement_id",
+        "name": "movement_id",
+        "type": "UInt64",
+        "description": "Movement key",
+        "reference": null
+      },
+      {
+        "logical_field": "movement_date",
+        "name": "movement_date",
+        "type": "Date",
+        "description": "Business movement date",
+        "reference": null
+      },
+      {
+        "logical_field": "division_id",
+        "name": "division_id",
+        "type": "UInt32",
+        "description": "Stock location",
+        "reference": "divisions.division_id"
+      },
+      {
+        "logical_field": "variant_id",
+        "name": "variant_id",
+        "type": "UInt32",
+        "description": "Size variant",
+        "reference": "product_variants.variant_id"
+      },
+      {
+        "logical_field": "kind",
+        "name": "kind",
+        "type": "LowCardinality(String)",
+        "description": "Opening, receipt, transfer, sale, return",
+        "reference": null
+      },
+      {
+        "logical_field": "quantity_delta",
+        "name": "quantity_delta",
+        "type": "Int32",
+        "description": "Signed change; outbound negative",
+        "reference": null
+      },
+      {
+        "logical_field": "reference_id",
+        "name": "reference_id",
+        "type": "UInt64",
+        "description": "sale_id/return_id/transfer_id; 0 for opening",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "inventory",
+    "table": "inventory",
+    "database": "retail_data_en",
+    "grain": "Date × stock location × SKU; zero balances included",
+    "fields": [
+      {
+        "logical_field": "snapshot_date",
+        "name": "snapshot_date",
+        "type": "Date",
+        "description": "End-of-day snapshot; do not sum across dates",
+        "reference": null
+      },
+      {
+        "logical_field": "division_id",
+        "name": "division_id",
+        "type": "UInt32",
+        "description": "Store or central warehouse, not office",
+        "reference": "divisions.division_id"
+      },
+      {
+        "logical_field": "variant_id",
+        "name": "variant_id",
+        "type": "UInt32",
+        "description": "Article and size via product_variants",
+        "reference": "product_variants.variant_id"
+      },
+      {
+        "logical_field": "on_hand",
+        "name": "on_hand",
+        "type": "Int32",
+        "description": "Physical stock, always >= 0",
+        "reference": null
+      },
+      {
+        "logical_field": "reserved",
+        "name": "reserved",
+        "type": "UInt16",
+        "description": "All orders finalised within day in this model, hence 0",
+        "reference": null
+      },
+      {
+        "logical_field": "available",
+        "name": "available",
+        "type": "Int32",
+        "description": "on_hand − reserved",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "sales_plans",
+    "table": "sales_plans",
+    "database": "retail_data_en",
+    "grain": "Month × selling division",
+    "fields": [
+      {
+        "logical_field": "month",
+        "name": "month",
+        "type": "Date",
+        "description": "First day of month",
+        "reference": null
+      },
+      {
+        "logical_field": "division_id",
+        "name": "division_id",
+        "type": "UInt32",
+        "description": "Division",
+        "reference": "divisions.division_id"
+      },
+      {
+        "logical_field": "revenue_target",
+        "name": "revenue_target",
+        "type": "Decimal(16,2)",
+        "description": "Gross sales revenue target before returns RUB",
+        "reference": null
+      },
+      {
+        "logical_field": "receipt_target",
+        "name": "receipt_target",
+        "type": "UInt32",
+        "description": "Completed receipt count target",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "store_traffic",
+    "table": "store_traffic",
+    "database": "retail_data_en",
+    "grain": "One row per store and day",
+    "fields": [
+      {
+        "logical_field": "visit_date",
+        "name": "visit_date",
+        "type": "Date",
+        "description": "Business date",
+        "reference": null
+      },
+      {
+        "logical_field": "division_id",
+        "name": "division_id",
+        "type": "UInt32",
+        "description": "Physical store",
+        "reference": "divisions.division_id"
+      },
+      {
+        "logical_field": "visitors",
+        "name": "visitors",
+        "type": "UInt32",
+        "description": "Visit count, not unique people",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "customer_reviews",
+    "table": "customer_reviews",
+    "database": "retail_data_en",
+    "grain": "One review of a completed purchase",
+    "fields": [
+      {
+        "logical_field": "review_id",
+        "name": "review_id",
+        "type": "UInt64",
+        "description": "Review key",
+        "reference": null
+      },
+      {
+        "logical_field": "receipt_id",
+        "name": "receipt_id",
+        "type": "UInt64",
+        "description": "Completed purchase",
+        "reference": "receipts.receipt_id"
+      },
+      {
+        "logical_field": "review_date",
+        "name": "review_date",
+        "type": "Date",
+        "description": "Review date on or after purchase",
+        "reference": null
+      },
+      {
+        "logical_field": "division_id",
+        "name": "division_id",
+        "type": "UInt32",
+        "description": "Reviewed division",
+        "reference": "divisions.division_id"
+      },
+      {
+        "logical_field": "customer_id",
+        "name": "customer_id",
+        "type": "UInt32",
+        "description": "Review author",
+        "reference": "customers.customer_id"
+      },
+      {
+        "logical_field": "rating",
+        "name": "rating",
+        "type": "UInt8",
+        "description": "Rating from 1 to 5",
+        "reference": null
+      },
+      {
+        "logical_field": "topic",
+        "name": "topic",
+        "type": "LowCardinality(String)",
+        "description": "Reference topic for text experiments",
+        "reference": null
+      },
+      {
+        "logical_field": "text",
+        "name": "text",
+        "type": "String",
+        "description": "Synthetic text with equivalent RU/EN meaning",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "hh_vacancies",
+    "table": "hh_vacancies",
+    "database": "retail_data_en",
+    "grain": "One source record; IDs may repeat",
+    "fields": [
+      {
+        "logical_field": "id",
+        "name": "id",
+        "type": "String",
+        "description": "Source identifier; duplicate records are retained",
+        "reference": null
+      },
+      {
+        "logical_field": "name",
+        "name": "name",
+        "type": "Nullable(String)",
+        "description": "Vacancy title",
+        "reference": null
+      },
+      {
+        "logical_field": "area",
+        "name": "area",
+        "type": "Nullable(String)",
+        "description": "Vacancy locality in source representation",
+        "reference": null
+      },
+      {
+        "logical_field": "url",
+        "name": "url",
+        "type": "Nullable(String)",
+        "description": "Technical source URL, retained verbatim",
+        "reference": null
+      },
+      {
+        "logical_field": "alternate_url",
+        "name": "alternate_url",
+        "type": "Nullable(String)",
+        "description": "Public vacancy URL, retained verbatim",
+        "reference": null
+      },
+      {
+        "logical_field": "requirement",
+        "name": "requirement",
+        "type": "Nullable(String)",
+        "description": "Candidate requirements; may contain HTML",
+        "reference": null
+      },
+      {
+        "logical_field": "responsibility",
+        "name": "responsibility",
+        "type": "Nullable(String)",
+        "description": "Job responsibilities; may contain HTML",
+        "reference": null
+      },
+      {
+        "logical_field": "description",
+        "name": "description",
+        "type": "Nullable(String)",
+        "description": "Full vacancy description; HTML tags are retained",
+        "reference": null
+      },
+      {
+        "logical_field": "employer",
+        "name": "employer",
+        "type": "Nullable(String)",
+        "description": "Employer name from the source",
+        "reference": null
+      },
+      {
+        "logical_field": "experience",
+        "name": "experience",
+        "type": "Nullable(String)",
+        "description": "Textual experience requirement",
+        "reference": null
+      },
+      {
+        "logical_field": "employment",
+        "name": "employment",
+        "type": "Nullable(String)",
+        "description": "Employment type in source representation",
+        "reference": null
+      },
+      {
+        "logical_field": "schedule",
+        "name": "schedule",
+        "type": "Nullable(String)",
+        "description": "Working arrangement or schedule",
+        "reference": null
+      },
+      {
+        "logical_field": "published_at",
+        "name": "published_at",
+        "type": "Nullable(DateTime)",
+        "description": "Source vacancy publication time, if known",
+        "reference": null
+      },
+      {
+        "logical_field": "created_at",
+        "name": "created_at",
+        "type": "Nullable(DateTime)",
+        "description": "Source vacancy creation time, if known",
+        "reference": null
+      },
+      {
+        "logical_field": "salary_from",
+        "name": "salary_from",
+        "type": "Nullable(Float64)",
+        "description": "Salary lower bound in salary_currency; NULL if unknown",
+        "reference": null
+      },
+      {
+        "logical_field": "salary_to",
+        "name": "salary_to",
+        "type": "Nullable(Float64)",
+        "description": "Salary upper bound in salary_currency; NULL if unknown",
+        "reference": null
+      },
+      {
+        "logical_field": "salary_currency",
+        "name": "salary_currency",
+        "type": "Nullable(String)",
+        "description": "Source salary currency code; not necessarily RUB",
+        "reference": null
+      },
+      {
+        "logical_field": "salary_gross",
+        "name": "salary_gross",
+        "type": "Nullable(Bool)",
+        "description": "TRUE is before tax, FALSE after tax; NULL is unknown",
+        "reference": null
+      },
+      {
+        "logical_field": "search_query",
+        "name": "search_query",
+        "type": "Nullable(String)",
+        "description": "Search phrase used when collecting the record",
+        "reference": null
+      },
+      {
+        "logical_field": "area_id",
+        "name": "area_id",
+        "type": "Nullable(Int32)",
+        "description": "Technical locality identifier in the source",
+        "reference": null
+      },
+      {
+        "logical_field": "parsed_date",
+        "name": "parsed_date",
+        "type": "DateTime",
+        "description": "Collection timestamp; not publication date or proof of current availability",
+        "reference": null
+      },
+      {
+        "logical_field": "source",
+        "name": "source",
+        "type": "Nullable(String)",
+        "description": "Technical provenance label; not translated",
+        "reference": null
+      }
+    ]
+  },
+  {
+    "logical_table": "hh_resumes",
+    "table": "hh_resumes",
+    "database": "retail_data_en",
+    "grain": "One source record; IDs may repeat",
+    "fields": [
+      {
+        "logical_field": "id",
+        "name": "id",
+        "type": "String",
+        "description": "Source identifier; duplicate records are retained",
+        "reference": null
+      },
+      {
+        "logical_field": "title",
+        "name": "title",
+        "type": "Nullable(String)",
+        "description": "Resume title or desired position",
+        "reference": null
+      },
+      {
+        "logical_field": "url",
+        "name": "url",
+        "type": "Nullable(String)",
+        "description": "Technical source URL, retained verbatim",
+        "reference": null
+      },
+      {
+        "logical_field": "specialization",
+        "name": "specialization",
+        "type": "Array(Nullable(String))",
+        "description": "Specialisation array; elements may be NULL",
+        "reference": null
+      },
+      {
+        "logical_field": "last_company",
+        "name": "last_company",
+        "type": "Nullable(String)",
+        "description": "Most recently listed company",
+        "reference": null
+      },
+      {
+        "logical_field": "last_position",
+        "name": "last_position",
+        "type": "Nullable(String)",
+        "description": "Most recently listed position",
+        "reference": null
+      },
+      {
+        "logical_field": "last_experience_description",
+        "name": "last_experience_description",
+        "type": "Nullable(String)",
+        "description": "Last work experience description; may contain personal information",
+        "reference": null
+      },
+      {
+        "logical_field": "last_company_experience_period",
+        "name": "last_company_experience_period",
+        "type": "Nullable(String)",
+        "description": "Textual employment period at the last company, not numeric tenure",
+        "reference": null
+      },
+      {
+        "logical_field": "skills",
+        "name": "skills",
+        "type": "Array(String)",
+        "description": "Skill array; technical terms without Cyrillic are retained",
+        "reference": null
+      },
+      {
+        "logical_field": "education",
+        "name": "education",
+        "type": "Array(String)",
+        "description": "Education details array",
+        "reference": null
+      },
+      {
+        "logical_field": "courses",
+        "name": "courses",
+        "type": "Array(String)",
+        "description": "Courses and further training array",
+        "reference": null
+      },
+      {
+        "logical_field": "salary",
+        "name": "salary",
+        "type": "Nullable(String)",
+        "description": "Original textual salary expectation; parse before numerical use",
+        "reference": null
+      },
+      {
+        "logical_field": "age",
+        "name": "age",
+        "type": "Nullable(Int32)",
+        "description": "Source age; not used as a ranking criterion",
+        "reference": null
+      },
+      {
+        "logical_field": "total_experience",
+        "name": "total_experience",
+        "type": "Nullable(String)",
+        "description": "Original textual total experience",
+        "reference": null
+      },
+      {
+        "logical_field": "experience_months",
+        "name": "experience_months",
+        "type": "Nullable(Int32)",
+        "description": "Total experience in months if provided; NULL is not zero",
+        "reference": null
+      },
+      {
+        "logical_field": "location",
+        "name": "location",
+        "type": "Nullable(String)",
+        "description": "Candidate location in the source",
+        "reference": null
+      },
+      {
+        "logical_field": "gender",
+        "name": "gender",
+        "type": "Nullable(String)",
+        "description": "Source gender field; not used as a ranking criterion",
+        "reference": null
+      },
+      {
+        "logical_field": "applicant_status",
+        "name": "applicant_status",
+        "type": "Nullable(String)",
+        "description": "Job search status at collection time",
+        "reference": null
+      },
+      {
+        "logical_field": "search_query",
+        "name": "search_query",
+        "type": "Nullable(String)",
+        "description": "Search phrase used when collecting the record",
+        "reference": null
+      },
+      {
+        "logical_field": "parsed_date",
+        "name": "parsed_date",
+        "type": "DateTime",
+        "description": "Collection timestamp; not publication date or proof of current availability",
+        "reference": null
+      },
+      {
+        "logical_field": "source",
+        "name": "source",
+        "type": "Nullable(String)",
+        "description": "Technical provenance label; not translated",
+        "reference": null
+      }
+    ]
+  }
+]

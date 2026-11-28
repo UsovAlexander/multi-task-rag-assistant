@@ -1,0 +1,7 @@
+*
+!*.py
+!config.json
+!hr_schema.json
+!requirements-translation.txt
+!Dockerfile
+!Dockerfile.translation

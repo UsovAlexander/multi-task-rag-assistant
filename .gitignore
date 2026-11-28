@@ -1,1 +1,6 @@
 /docs/
+/retail_data/.venv/
+/retail_data/.env
+/retail_data/output/
+__pycache__/
+*.pyc
