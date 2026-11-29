@@ -374,7 +374,7 @@
         "retail_data_en"
       ],
       "source_files": [],
-      "sha256": "75fe6971de7a3a94583b915ba8f8ef9ae1fac4442ed4fa6c57cb32e89e1e2d03",
+      "sha256": "8970c0262be9e5dff07bf7a9f8d6007e36c2c7a948ed4d75642c265c97df758b",
       "chunk_selector": "article"
     },
     {
@@ -382,7 +382,7 @@
       "title": "Сервисы Streamlit",
       "path": "applications/index.html",
       "language": "ru",
-      "version": "1.0",
+      "version": "1.1",
       "updated_at": "2026-11-29",
       "access_scope": "company_applications_docs",
       "source_databases": [],
@@ -429,11 +429,12 @@
         "services/store_map.py",
         "services/test.py",
         "services/usage_monitoring.py",
-        "services/znp.py"
+        "services/znp.py",
+        "core/database.py"
       ],
       "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
       "chunk_selector": "article",
-      "sha256": "b57ed7769040838277dd21b9538464f5f4788fc5dbca73c55807634851a84b99",
+      "sha256": "deefb8be3ba0e3d1a22a4f39f6cc52b0fe8b1bc016f4892d1f653745696df972",
       "source_file_sha256": {
         "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
         "services/ab_test_analysis.py": "777dd0895e68c3be784b405bc04890e4210001835103c3940bc489a3c6406f28",
@@ -476,9 +477,971 @@
         "services/store_map.py": "874029f7043af49c1a64aefb79a66604d5ebf8461d139699e146ae8c96949bdd",
         "services/test.py": "7ca1afad526d0a3dbadfe51bcc736918611392da00c64d4eae2da1a53605d3e6",
         "services/usage_monitoring.py": "4bf6564a9994b148618f928c5c2a3a941259f77f7cc1f1f891df50e554319851",
+        "services/znp.py": "4c7ee7583be4d26904d12a2e11a8190d4d60eabd2b4ec2babcf7725bb686f0ae",
+        "core/database.py": "f23f17ebf6a4b3f4ee11e105769d008297834f304ad6e7f81074984b6dc7d3b0"
+      },
+      "review_depth": "Detailed manuals for all 40 registered services; static UI/validation extraction plus per-service workflows. Shift Exchange verified against core/database.py; non-manager branch unresolved. No runtime test."
+    },
+    {
+      "document_id": "confluence:applications:home",
+      "title": "Главная — руководство пользователя",
+      "path": "applications/home.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/home.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "49fbf2f1131f5de9371cda2ed3957c005b6fd532eb6c14344a54449515e016b1"
+    },
+    {
+      "document_id": "confluence:applications:barcode_moving",
+      "title": "Движение ШК — руководство пользователя",
+      "path": "applications/barcode_moving.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/barcode_moving.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/barcode_moving.py": "99fa607d42612b60eac601a30f0fce79ef3c13e6d8631fdf2d5f151fc0025b4d"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "21e6a395bbace3852b54daa2120a6d8a08d26500deb30e9f77b0415f3f119067"
+    },
+    {
+      "document_id": "confluence:applications:stone_info",
+      "title": "Сведения о камнях — руководство пользователя",
+      "path": "applications/stone_info.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/stone_info.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/stone_info.py": "637fa5fca2beb99ece4af8d8d8af10f5c71f69f1a790abe4c855a2bda50fe070"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "13d2ed4794ea5d305058be8fc6e74a46cb29c4a2ee7591589251138d1e4e8cf6"
+    },
+    {
+      "document_id": "confluence:applications:lfl_report",
+      "title": "LFL Отчёт — руководство пользователя",
+      "path": "applications/lfl_report.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/lfl_report.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/lfl_report.py": "44638486abcc5b6fba8a16387b43ca855c34429eafbff6ddbb469db6166add15"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "fff2453719cf54e687c8b22dc711ba7ef043f5a6e04d2d710f074c41f2131167"
+    },
+    {
+      "document_id": "confluence:applications:store_map",
+      "title": "Карта магазинов — руководство пользователя",
+      "path": "applications/store_map.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/store_map.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/store_map.py": "874029f7043af49c1a64aefb79a66604d5ebf8461d139699e146ae8c96949bdd"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "f435f901e2de5c6b1813aef44806fa03044571f0c428bd1167296ecf3e3733a5"
+    },
+    {
+      "document_id": "confluence:applications:marketplaces_repricer",
+      "title": "Обновление цен на маркетплейсах — руководство пользователя",
+      "path": "applications/marketplaces_repricer.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/marketplaces_repricer.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/marketplaces_repricer.py": "7560b0e10905ef70581e110bdf59e25a223a98d548a1cf6791d44f4377afb376"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "90a3c4dd3136bede4bc440b5cde7e0e05559c9988b022af6475a2604d8679bb4"
+    },
+    {
+      "document_id": "confluence:applications:marketplace_order_matrix",
+      "title": "Обновление матрицы заказов маркетплейсов — руководство пользователя",
+      "path": "applications/marketplace_order_matrix.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/marketplace_order_matrix.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/marketplace_order_matrix.py": "7949b5264167f5d305c11a281abb08ed37a89f02ecdc5d0fbd25e354c9aa28f5"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "d965509035a0525046ec273e2bb66f2085bb5bb7c2de6501fb1f4eb58f4050a7"
+    },
+    {
+      "document_id": "confluence:applications:section_access",
+      "title": "Управление доступом к сервисам — руководство пользователя",
+      "path": "applications/section_access.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/section_access.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/section_access.py": "1b958c4c580a31ef83ec0fd3f9c2e72b18f4224ec8a89a499f9a7ac6190536b6"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "e87080d9cf7ed1f757dd2eb756044d6e0743d69b9f62f5522d864baa0e6b720c"
+    },
+    {
+      "document_id": "confluence:applications:znp",
+      "title": "Заказы на перемещение — руководство пользователя",
+      "path": "applications/znp.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/znp.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
         "services/znp.py": "4c7ee7583be4d26904d12a2e11a8190d4d60eabd2b4ec2babcf7725bb686f0ae"
       },
-      "review_depth": "Menu registration, home catalog, static AST inspection of entry points/UI/docstrings, and selected implementation/wiki sections. No runtime or dependency audit."
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "3a8eba832ae00482fb1a206cbe3386f1e417e57951416bea208934f636802a0b"
+    },
+    {
+      "document_id": "confluence:applications:staff_schedule",
+      "title": "Вывод персонала — руководство пользователя",
+      "path": "applications/staff_schedule.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/staff_schedule.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/staff_schedule.py": "3906e2743c214289a7175edd29eef06e5193f9bec2757343524f885c0e596104"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "9952c28447625a2605421aadd067782df3e16daf2810f1fb0e7f3a2d1114cdd6"
+    },
+    {
+      "document_id": "confluence:applications:test",
+      "title": "Тестовый сервис — руководство пользователя",
+      "path": "applications/test.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/test.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/test.py": "7ca1afad526d0a3dbadfe51bcc736918611392da00c64d4eae2da1a53605d3e6"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "95cce1c69b820d607a2a1813e11c9b74e5d4a20f1746af29457520b0030852ca"
+    },
+    {
+      "document_id": "confluence:applications:shifts_exchange_agglo",
+      "title": "Биржа смен (Агломерации) — руководство пользователя",
+      "path": "applications/shifts_exchange_agglo.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/shifts_exchange_agglo.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/shifts_exchange_agglo.py": "f4c6ae9d87dad0f88b84889ac3b6714d6d37abbd740bcb13219d23a6cf600662"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "d1de4b23799e70f85f965624b4cb67727886a2f07bf6999e807a8d6ef158c75a"
+    },
+    {
+      "document_id": "confluence:applications:shifts_exchange_db",
+      "title": "Биржа смен (База пользователей) — руководство пользователя",
+      "path": "applications/shifts_exchange_db.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/shifts_exchange_db.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/shifts_exchange_db.py": "4412e320612b25881b61c00eb3f26762aefef422c5114db5bbbcc9092b49c827"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "643718ebe90460781b9eba566e7615f19248b07065c752e8d02137322e8798b7"
+    },
+    {
+      "document_id": "confluence:applications:hotline",
+      "title": "Линия доверия сотрудников — руководство пользователя",
+      "path": "applications/hotline.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/hotline.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/hotline.py": "743a64024e43c311d19e40e05d40567b007f1a2cde6f47a9a500de5d03b683a9"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "2b7d8831b170f382c556be4c5cbf0bf3668b648924923994616bf6373e6770da"
+    },
+    {
+      "document_id": "confluence:applications:revenue_dynamics",
+      "title": "Динамика выручки — руководство пользователя",
+      "path": "applications/revenue_dynamics.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/revenue_dynamics.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/revenue_dynamics.py": "845ddaa6eb68e6eb372034433c21adc72e2073ad25413ce835e04723ceb2e084"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "53c799400afea7a75d11a4ce6c4c8b75fcb4e017869fd41796fc4615cfac0232"
+    },
+    {
+      "document_id": "confluence:applications:revenue_forecast",
+      "title": "Прогноз выручки — руководство пользователя",
+      "path": "applications/revenue_forecast.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/revenue_forecast.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/revenue_forecast.py": "c69ddf8c3753a923f9901b14efe52958a00b4ea0061363f8aeacebd5e0340458"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "8b39531add92138e1084cf8c13f86e44971c36a9d70b9330a9c3b1e0ba8c377f"
+    },
+    {
+      "document_id": "confluence:applications:shifts_exchange",
+      "title": "Биржа смен — руководство пользователя",
+      "path": "applications/shifts_exchange.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/shifts_exchange.py",
+        "core/database.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/shifts_exchange.py": "737bc6f7ef56193fca53d79eaae330d4700428d0137e7f4f23f64dbf54b8957a",
+        "core/database.py": "f23f17ebf6a4b3f4ee11e105769d008297834f304ad6e7f81074984b6dc7d3b0"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "4365b12cf5f7448d3ba3158dc0778bc2721036d214afb8457e22e3e1b406766b"
+    },
+    {
+      "document_id": "confluence:applications:checklists",
+      "title": "Чек-листы — руководство пользователя",
+      "path": "applications/checklists.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/checklists.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/checklists.py": "3cbe7f6c95f90f6e46cb93d748e2af457a3dca5d2e888d28e7a47821345c374a"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "5af590fa671068023345561a2a522212c1562ff7383c798aa2d57806bf5fab63"
+    },
+    {
+      "document_id": "confluence:applications:order_split",
+      "title": "Разбивка заказа — руководство пользователя",
+      "path": "applications/order_split.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/order_split.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/order_split.py": "7b54c63781bbbe31808ecef39d9e0593724edddedfa254f7c0f446aa25934d80"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "568394193e84102db76f4eb720fe7a96631356c1724f20b1c055b9e80c3758a6"
+    },
+    {
+      "document_id": "confluence:applications:competitor_analogs",
+      "title": "Загрузка аналогов конкурентов — руководство пользователя",
+      "path": "applications/competitor_analogs.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/competitor_analogs.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/competitor_analogs.py": "e6aa085c0555466ab2c810e0038cb7fb5383899831b8f17e09ce2da5ecf41a1c"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "77f3cceddbb912dd1e041e8eb016efee8ea07f1ad108aaaa455d492698cbab78"
+    },
+    {
+      "document_id": "confluence:applications:photo_embedder",
+      "title": "Вставка фото в Excel — руководство пользователя",
+      "path": "applications/photo_embedder.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/photo_embedder.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/photo_embedder.py": "987cf1fdce1e48624ed63e2bb65547de929c34c0419507b99d05f7aae3d408bb"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "cc7c24bcce03504d20e2af5a0b1008f1a0c876cba43e953a8f357a20f118e9f7"
+    },
+    {
+      "document_id": "confluence:applications:marketplace_subsort",
+      "title": "Настройка подсортировки маркетплейсов — руководство пользователя",
+      "path": "applications/marketplace_subsort.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/marketplace_subsort.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/marketplace_subsort.py": "34675ccd0f80f8c994234b17bedda8cb83b28506718f5f9f091bb78333d06e15"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "a5ab8feec60851b826da66fb4c6995490e6048aeab5c757de1c4c05da79d73e0"
+    },
+    {
+      "document_id": "confluence:applications:planogram_editor",
+      "title": "Редактор планограмм — руководство пользователя",
+      "path": "applications/planogram_editor.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/planogram_editor.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/planogram_editor.py": "c562e6826110ca38f539798f00956ff2aa2fb855497deda69affe7fedb584581"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "c8f559b5312c5bc2f0bb93054bdf4d23db3c8f1ecbedfcf8400cd16fbd18a60e"
+    },
+    {
+      "document_id": "confluence:applications:personal_recommendations",
+      "title": "Персональные рекомендации — руководство пользователя",
+      "path": "applications/personal_recommendations.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/personal_recommendations.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/personal_recommendations.py": "475723d9c59832650098cb0aad8dd594776a7501be0ebf8ed1846790cd3bee41"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "c2ea5772fe9712b32bf91899eb2108e90e1b5b866b5a2cea419ee4960ac7bf55"
+    },
+    {
+      "document_id": "confluence:applications:exp_personal_recommendations",
+      "title": "Персональные рекомендации (Эксперименты) — руководство пользователя",
+      "path": "applications/exp_personal_recommendations.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/exp_personal_recommendations.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/exp_personal_recommendations.py": "9d2817111a10c5e6aab4222b57f9149ec896e1b1f43472a574fb6119d77c0b6e"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "cc124d11b3d64ed168a56021946abbf223d96655301f4ead18da5dd3153880ee"
+    },
+    {
+      "document_id": "confluence:applications:secret_box",
+      "title": "Содержимое секрет боксов — руководство пользователя",
+      "path": "applications/secret_box.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/secret_box.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/secret_box.py": "59f441b488fca2bd7cd75272e778e054a2de186bd1a4f1f6bed80485ef397341"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "474c6cb734cd1b9c3da599d4743a087bc4bb9c48691244136a8bc535bc670506"
+    },
+    {
+      "document_id": "confluence:applications:manual_recommendations",
+      "title": "Ручные рекомендации для сайта — руководство пользователя",
+      "path": "applications/manual_recommendations.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/manual_recommendations.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/manual_recommendations.py": "b5cfdf0f1f4c037bfe0d1b06f435ffc00f32fb760fa168b1b2bb8bae4d1bf053"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "33e0f63376f59a07ce2d74146c2ff45634bff4147462999ffe6c295988b356ea"
+    },
+    {
+      "document_id": "confluence:applications:pricing_upload",
+      "title": "Загрузка цен для модели ценообразования — руководство пользователя",
+      "path": "applications/pricing_upload.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/pricing_upload.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/pricing_upload.py": "b632cbc68841bd37dc5214ba6a3e421fef98b4110c194ef02faaa4312175dd5b"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "6691cda00ab2feed991ad58b9cfd82ba30539eb7c3b6c50523511e689895416e"
+    },
+    {
+      "document_id": "confluence:applications:ozon_revenue_forecast",
+      "title": "Прогноз выручки OZON — руководство пользователя",
+      "path": "applications/ozon_revenue_forecast.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/ozon_revenue_forecast.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/ozon_revenue_forecast.py": "3446cf4ec3d99bddea132b2ef21aa208f72061e158a3f1b1f5dbad376da978d5"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "4a6a4de802d58e99e12eb83b734608b3c5828af10f7834e6a335e6192fcc849d"
+    },
+    {
+      "document_id": "confluence:applications:sms_pool_lombard",
+      "title": "Пул СМС-рассылок (Ломбарды) — руководство пользователя",
+      "path": "applications/sms_pool_lombard.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/sms_pool_lombard.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/sms_pool_lombard.py": "cb4f68a31944e5b1c01686ecf7065c4075240dc11472e6b280818892b52f0f08"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "5de9fc45e18ad2fe678e1aad2712bec01c266af262eecfa17f3dec87392641d8"
+    },
+    {
+      "document_id": "confluence:applications:sms_pool_retail",
+      "title": "Пул СМС-рассылок (Розница) — руководство пользователя",
+      "path": "applications/sms_pool_retail.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/sms_pool_retail.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/sms_pool_retail.py": "048fd1159642738b4851ef278e960a16cfa47e391bc35f8017dca27fbe3f8129"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "443d598350c1dc957610bf7728a40a7222cf96a9aee63e24445cbe0680ceabb8"
+    },
+    {
+      "document_id": "confluence:applications:sms_model_retail",
+      "title": "Uplift-модели рассылок (Розница) — руководство пользователя",
+      "path": "applications/sms_model_retail.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/sms_model_retail.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/sms_model_retail.py": "b5d41dac6f7c7b687be2af5557df7dbe7a014d953f8d14d9c6da7832af27b99d"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "4343cf88e2ceca4ab7d5e2ef9e5720960499d32c186e51f59ca99deefbfd19f2"
+    },
+    {
+      "document_id": "confluence:applications:ab_test_analysis",
+      "title": "Анализ A/B-тестов рассылок — руководство пользователя",
+      "path": "applications/ab_test_analysis.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/ab_test_analysis.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/ab_test_analysis.py": "777dd0895e68c3be784b405bc04890e4210001835103c3940bc489a3c6406f28"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "e4a9a23ad045d02881f4fc098c106b374e377bf06ce687517b93a7ae213502f2"
+    },
+    {
+      "document_id": "confluence:applications:sms_data_upload",
+      "title": "Загрузка данных для СМС-рассылок — руководство пользователя",
+      "path": "applications/sms_data_upload.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/sms_data_upload.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/sms_data_upload.py": "0ff39d4768d4cc97a948109a3b2754314049e6d1732d1ee12dc6aa88f07b9b70"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "e4b4e94dc9a6c996edbae89e098150acd7f4c256bd462878e3a07a70635523c6"
+    },
+    {
+      "document_id": "confluence:applications:usage_monitoring",
+      "title": "Мониторинг сервисов — руководство пользователя",
+      "path": "applications/usage_monitoring.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/usage_monitoring.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/usage_monitoring.py": "4bf6564a9994b148618f928c5c2a3a941259f77f7cc1f1f891df50e554319851"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "6e781b5d3ed4aa1f644de0e95f92026a81bdaa3af19f6712fb3e8e4d7a105b52"
+    },
+    {
+      "document_id": "confluence:applications:data_quality",
+      "title": "Качество и свежесть данных — руководство пользователя",
+      "path": "applications/data_quality.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/data_quality.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/data_quality.py": "85d29a5d9ad95578e515f5c43644428fef5ed9e6aa3a7189333a4aaaf052f7db"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "f4e501b9d2920fc9bf9ff6466eee5b187f39cbcc90815744e1ee874f0207db75"
+    },
+    {
+      "document_id": "confluence:applications:store_assistant",
+      "title": "Помощник руководителя магазина — руководство пользователя",
+      "path": "applications/store_assistant.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/store_assistant.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/store_assistant.py": "aa18f3f6d8c1e7d1c9ddcf3e10c020b16dba6f556c02291f8a03e29e1b5e2ddf"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "1aad04aebc8a1c4721de2938455b1734c978a9103879c85b692a577ebeb03baa"
+    },
+    {
+      "document_id": "confluence:applications:recsys_monitoring",
+      "title": "Мониторинг рекомендаций — руководство пользователя",
+      "path": "applications/recsys_monitoring.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/recsys_monitoring.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/recsys_monitoring.py": "c29807c093a08ab23c4ce72ce09db470923a08cc4355bd2494e0d2e4723926b5"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "ba886ba9b130325318aee291334265f43781d44df53bc75c421a495f49b28291"
+    },
+    {
+      "document_id": "confluence:applications:gold_assistant_bot_monitoring",
+      "title": "Мониторинг Telegram-бота — руководство пользователя",
+      "path": "applications/gold_assistant_bot_monitoring.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/gold_assistant_bot_monitoring.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/gold_assistant_bot_monitoring.py": "b27e6227571856206e454d30caeb83c6fc872b3eacbd570ab6c5b47269908ef2"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "80e66dbb54cdb0d7bbcdeab77f38a5fca43591233acb9b94b56ec041d583f112"
+    },
+    {
+      "document_id": "confluence:applications:article_speed",
+      "title": "Скорость продаж артикулов — руководство пользователя",
+      "path": "applications/article_speed.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/home.py",
+        "services/article_speed.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/article_speed.py": "dd99ed1ffbd2b2bf4ad417ffd1ead3a32a3b1ffcc3f603d9310f5ae22b500cf0"
+      },
+      "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
+      "chunk_selector": "article",
+      "sha256": "45c7d958af1db895cd0fc769ae5dc4b0fd2d8921a931a34263e462411b12882b"
     }
   ]
 }

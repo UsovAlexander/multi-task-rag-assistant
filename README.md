@@ -150,7 +150,7 @@ retail_data/.venv/bin/python -m unittest discover -s retail_data/tests -v
 - [База данных](Confluence/database/index.html): все восемь розничных таблиц и две HH-таблицы, поля RU/EN, ключи и примеры SQL.
 - [Связи и правила JOIN](Confluence/database/relationships.html), [показатели](Confluence/database/metrics.html).
 - [Бизнес-процессы](Confluence/processes/index.html): продажи, возвраты, онлайн-заказы и запасы в текущей модели.
-- [Приложения компании](Confluence/applications/index.html): каталог 40 сервисов Streamlit, их назначение, входные данные и действия.
+- [Приложения компании](Confluence/applications/index.html): каталог и 40 подробных руководств по сервисам Streamlit: доступ, действия, вкладки, статусы, ошибки и FAQ.
 - [Правила наполнения](Confluence/about.html): новые страницы, метаданные и контракт для будущего chunking.
 
 Можно открыть `Confluence/index.html` напрямую или запустить локальный просмотр:
