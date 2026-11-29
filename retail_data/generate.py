@@ -1,224 +1,266 @@
-"""Deterministic bilingual jewellery ledger and end-of-day snapshots, stdlib only."""
-import calendar
+"""Генератор RU v2. Корпоративные строки и реквизиты не используются."""
+import argparse
 import datetime as dt
 import gzip
 import hashlib
+import io
 import json
-import random
+import math
+import platform
+from decimal import Decimal
+import subprocess
 from collections import defaultdict
 from pathlib import Path
 
-from schema import SCHEMA, TABLES, bi
+import numpy as np
+from schema import TABLES, ddl
 
-BASE = Path(__file__).resolve().parent
+BASE=Path(__file__).resolve().parent
 
+def money(cents):
+    return f'{int(cents)//100}.{int(cents)%100:02d}' if cents>=0 else '-'+money(-cents)
 
-def money(kopecks):
-    return f'{kopecks // 100}.{kopecks % 100:02d}'
-
-
-def localize(value, lang):
-    return value[lang] if isinstance(value, dict) and set(value) == {'ru','en'} else value
-
+def calendar(day):
+    """Сценарная сезонность, не оценка распределения корпоративной компании."""
+    months=[.79,.88,1.13,.84,.86,.89,.91,.96,.94,1.02,1.16,1.65]
+    weekdays=[.82,.85,.91,.98,1.12,1.28,1.17]
+    factor=months[day.month-1]*weekdays[day.weekday()]
+    campaign=None
+    for month,date,width,amplitude,label in [
+        (2,14,5,.55,'Неделя признаний'),(2,23,4,.30,'Подарки февраля'),
+        (3,8,6,1.30,'Весенняя искра'),(5,1,3,.12,'Майский свет'),
+        (5,9,3,.10,'Майская коллекция'),(6,12,3,.12,'Летний свет'),
+        (11,11,3,.35,'Ноябрьские огни'),(12,28,10,.85,'Новогоднее сияние')]:
+        delta=(day-dt.date(day.year,month,date)).days
+        uplift=amplitude*math.exp(-.5*(delta/width)**2)
+        factor*=1+uplift
+        if abs(delta)<=width:campaign=label
+    # Последняя пятница ноября и следующие выходные.
+    black=dt.date(day.year,11,30)
+    black-=dt.timedelta(days=(black.weekday()-4)%7)
+    if -3<=(day-black).days<=2:
+        factor*=1.55;campaign='Большая ноябрьская распродажа'
+    if day.month==1 and day.day<=3:factor*=.48
+    return factor,campaign
 
 class Writer:
-    def __init__(self, output):
-        self.output = Path(output)
-        if (self.output / 'manifest.json').exists():
-            raise ValueError('Dataset already built; use a new --output directory')
-        self.handles, self.counts = {}, defaultdict(int)
-        for lang in ('ru', 'en'):
-            (self.output / lang).mkdir(parents=True, exist_ok=True)
-            for t in TABLES:
-                self.handles[lang,t.key] = gzip.open(self.output / lang / f'{t.key}.jsonl.gz', 'wt', encoding='utf8')
-
-    def put(self, table, **row):
-        t = SCHEMA[table]
-        if set(row) != {c.key for c in t.columns}:
-            raise ValueError(f'Fields mismatch in {table}: {set(row)}')
-        for lang in ('ru','en'):
-            out = {c.name(lang): localize(row[c.key],lang) for c in t.columns}
-            self.handles[lang,table].write(json.dumps(out,ensure_ascii=False,separators=(',',':'))+'\n')
-        self.counts[table] += 1
-
+    def __init__(self,path):
+        path.mkdir(parents=True,exist_ok=False)
+        self.path=path;self.counts=defaultdict(int)
+        self.files={t:io.TextIOWrapper(gzip.GzipFile(filename=str(path/(t+'.jsonl.gz')),mode='wb',compresslevel=1,mtime=0),encoding='utf8') for t in TABLES}
+    def row(self,table,values):
+        if len(values)!=len(TABLES[table][1]):raise AssertionError(table)
+        self.files[table].write(json.dumps(values,ensure_ascii=False,separators=(',',':'))+'\n')
+        self.counts[table]+=1
     def close(self):
-        for f in self.handles.values():
-            f.close()
+        for f in self.files.values():f.close()
 
-
-def build(config, output):
-    rng = random.Random(config['seed'])
-    start, end = (dt.date.fromisoformat(config[k]) for k in ('start_date','end_date'))
-    if end < start or config['stores'] < 2 or config['products'] < 6:
-        raise ValueError('Require >=2 stores, >=6 products and a nonempty date interval')
-    if end > dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date() and not config.get('allow_future',False):
-        raise ValueError('Future-dated actual sales are not allowed')
-    n, depot, office = config['stores'], config['stores']+1, config['stores']+2
-    w = Writer(output)
-    city = [('Москва|Moscow','Центр|Central'),('Санкт-Петербург|Saint Petersburg','Северо-Запад|Northwest'),
-            ('Казань|Kazan','Поволжье|Volga'),('Екатеринбург|Yekaterinburg','Урал|Urals'),
-            ('Новосибирск|Novosibirsk','Сибирь|Siberia'),('Краснодар|Krasnodar','Юг|South')]
-    employees = {}
-    names = ['Анна Соколова|Anna Sokolova','Иван Орлов|Ivan Orlov','Мария Волкова|Maria Volkova',
-             'Павел Морозов|Pavel Morozov','Елена Лебедева|Elena Lebedeva','Алексей Кузнецов|Alexey Kuznetsov']
-    for loc in range(1,office+1):
-        isstore = loc <= n
-        name = bi(f'Аврора — салон {loc:02d}|Aurora — Store {loc:02d}') if isstore else bi('Основной склад|Central Warehouse') if loc==depot else bi('Головной офис|Head Office')
-        w.put('divisions',division_id=loc,parent_id=office if loc!=office else None,name=name,
-              kind=bi('Магазин|Store') if isstore else bi('Склад|Warehouse') if loc==depot else bi('Офис|Office'),
-              city=bi(city[(loc-1)%len(city)][0]) if isstore else bi('Москва|Moscow'),
-              region=bi(city[(loc-1)%len(city)][1]) if isstore else bi('Центр|Central'),
-              format=bi('Торговый центр|Shopping mall') if isstore else bi('Склад|Warehouse') if loc==depot else bi('Офис|Office'),
-              open_date=str(start-dt.timedelta(days=365+(loc*19))))
-        employees[loc] = []
-        for j in range(5 if isstore else 3):
-            eid=loc*100+j+1;employees[loc].append(eid)
-            role = bi('Директор салона|Store manager') if isstore and j==0 else bi('Продавец-консультант|Sales consultant') if isstore else bi('Кладовщик|Warehouse associate') if loc==depot else bi('Аналитик|Analyst')
-            nm = bi(names[(loc+j)%len(names)])
-            nm = {lang: f'{v} {eid}' for lang,v in nm.items()}
-            w.put('employees',employee_id=eid,division_id=loc,full_name=nm,position=role,
-                  hire_date=str(start-dt.timedelta(days=90+j)),monthly_salary=money((65000+5000*j)*100))
-    for sid in range(1,5):
-        w.put('suppliers',supplier_id=sid,name=bi(f'Ювелирная мануфактура {sid}|Jewellery Manufacturer {sid}'),lead_days=7+sid*2)
-    for gid,name in enumerate(['Бриллиант|Diamond','Фианит|Cubic zirconia','Сапфир|Sapphire','Жемчуг|Pearl'],1):
-        w.put('gemstones',gemstone_id=gid,name=bi(name),origin=bi('Синтетическая|Synthetic') if gid==2 else bi('Природная|Natural'))
-    categories = ['Кольца|Rings','Серьги|Earrings','Цепи|Chains','Браслеты|Bracelets','Подвески|Pendants','Броши|Brooches']
-    sizes=[['16','16.5','17','17.5','18'],['единый|one size'],['40','45','50','55'],['16','18','20'],['единый|one size'],['единый|one size']]
-    variants, product_ids = {}, []
-    for pid in range(1,config['products']+1):
-        cat=(pid-1)%6;metal = bi('Золото|Gold') if pid%3 else bi('Серебро|Silver')
-        stone = None if cat==2 or pid%4==0 else (pid%4)+1
-        w.put('products',product_id=pid,article=f'AUR-{pid:05d}',name=bi(f'Украшение Аврора {pid:03d}|Aurora Jewellery {pid:03d}'),
-              category=bi(categories[cat]),metal=metal,fineness=585 if pid%3 else 925,
-              collection=bi(['Классика|Classics','Северное сияние|Northern Lights','Геометрия|Geometry'][pid%3]),
-              supplier_id=1+pid%4,gemstone_id=stone,stone_carat=f'{(pid%7)/10:.3f}' if stone else '0.000',
-              description=bi('Синтетическая карточка ювелирного изделия; характеристики указаны в справочнике.|Synthetic jewellery product card; see catalogue for specifications.'))
-        product_ids.append(pid)
-        for j,size in enumerate(sizes[cat]):
-            vid=len(variants)+1;price=(4500+(pid*313)%7500)*100 if pid%3==0 else (22000+(pid*1793)%180000)*100
-            price += j*50000;cost=price*(48+pid%12)//100
-            variants[vid]={'product':pid,'price':price,'cost':cost}
-            w.put('product_variants',variant_id=vid,product_id=pid,sku=f'AUR-{pid:05d}-{j+1}',
-                  size=bi(size) if '|' in size else size,weight_g=f'{1.5+(pid%14)*.7+j*.15:.3f}',
-                  list_price=money(price),unit_cost=money(cost))
-    for cid in range(1,config['customers']+1):
-        w.put('customers',customer_id=cid,alias=bi(f'Клиент {cid:05d}|Customer {cid:05d}'),
-              loyalty_tier=bi(['Базовый|Basic','Серебряный|Silver','Золотой|Gold'][cid%3]),registered_date=str(start-dt.timedelta(days=30+cid%365)))
-    promotions=[];promo_id=0
-    for year in range(start.year,end.year+1):
-        for month,day,length,pct,name in [(2,1,14,10,'Подарки ко Дню влюбленных|Valentine Gifts'),(3,1,8,15,'Весенние подарки|Spring Gifts'),(11,20,10,20,'Ювелирная неделя|Jewellery Week'),(12,1,31,12,'Новогодняя коллекция|Holiday Collection')]:
-            a=dt.date(year,month,day);b=min(a+dt.timedelta(days=length-1),dt.date(year,12,31))
-            if b<start or a>end:continue
-            promo_id+=1;eligible={p for p in product_ids if (p+promo_id)%3 != 0}
-            promotions.append((promo_id,a,b,pct,eligible))
-            nm=bi(name);nm={lang:f'{v} {year}' for lang,v in nm.items()}
-            w.put('promotions',promotion_id=promo_id,name=nm,start_date=str(a),end_date=str(b),discount_pct=pct,
-                  terms=bi('Только модели из состава акции. Скидки не суммируются; применяется наибольшая.|Eligible designs only. Discounts do not stack; the highest discount applies.'))
-            for p in sorted(eligible):w.put('promotion_products',promotion_id=promo_id,product_id=p)
-    stock = {(loc,vid):rng.randint(0,3) if loc<=n else rng.randint(12,20) for loc in range(1,depot+1) for vid in variants}
-    ids=defaultdict(int)
-    def next_id(key):ids[key]+=1;return ids[key]
-    def move(date,loc,vid,quantity,kind,ref=0):
-        stock[loc,vid]+=quantity
-        if stock[loc,vid]<0:raise AssertionError('Negative stock')
-        w.put('stock_movements',movement_id=next_id('movement'),movement_date=str(date),division_id=loc,
-              variant_id=vid,kind=bi(kind),quantity_delta=quantity,reference_id=ref)
-    # Opening quantities are ledger movements, not an unrecorded initial balance.
-    for (loc,vid),qty in list(stock.items()):
-        stock[loc,vid]=0
-        if qty:move(start,loc,vid,qty,'Начальное наличие|Opening stock')
-    returns_due=defaultdict(list);review_due=defaultdict(list)
-    monthly=defaultdict(lambda:[0,0,set()])
-    variant_ids=list(variants)
-    day=start
-    try:
-        while day<=end:
-            daynumber=(day-start).days
-            if daynumber%7==0:
-                for vid in variants:
-                    if stock[depot,vid]<25:move(day,depot,vid,40-stock[depot,vid],'Поставка|Supplier receipt',next_id('supply'))
-                for loc in range(1,n+1):
-                    for vid in variants:
-                        if stock[loc,vid]<=1 and rng.random()<.7:
-                            qty=min(3-stock[loc,vid],stock[depot,vid]);transfer=next_id('transfer')
-                            if qty:
-                                move(day,depot,vid,-qty,'Перемещение расход|Transfer out',transfer)
-                                move(day,loc,vid,qty,'Перемещение приход|Transfer in',transfer)
-            for ret in returns_due.pop(day,[]):
-                rid=next_id('return')
-                w.put('returns',return_id=rid,sale_id=ret['sale_id'],return_date=str(day),division_id=ret['loc'],variant_id=ret['vid'],
-                      quantity=ret['qty'],refund_amount=money(ret['revenue']),cost_amount=money(ret['cost']),reason=bi('Синтетический возврат|Synthetic return'))
-                move(day,ret['loc'],ret['vid'],ret['qty'],'Возврат|Customer return',rid)
-            offline=defaultdict(int)
-            factor={1:.65,2:1.3,3:1.5,11:1.2,12:1.9}.get(day.month,1.0)
-            factor*=1.35 if day.weekday()>=5 else .9
-            active=[p for p in promotions if p[1]<=day<=p[2]]
-            for store in range(1,n+1):
-                strength=.7 if store==2 else 1.25 if store==1 else 1
-                attempts=max(1,int(config['receipts_per_store_day']*factor*strength+rng.randint(-2,2)))
-                for _ in range(attempts):
-                    online=rng.random()<.23;loc=depot if online and rng.random()<.6 else store
-                    cancelled=online and rng.random()<.12
-                    selected=rng.sample(variant_ids,rng.choices([1,2,3],[.65,.3,.05])[0])
-                    items=[]
-                    for vid in selected:
-                        if not cancelled and stock[loc,vid]<1:continue
-                        v=variants[vid];eligible=[p for p in active if v['product'] in p[4]]
-                        promo=max(eligible,key=lambda p:p[3]) if eligible else None
-                        discount=(v['price']*promo[3]+50)//100 if promo else 0
-                        items.append((vid,v['price']-discount,discount,promo[0] if promo else None))
-                    if not items:continue
-                    cid=rng.randint(1,config['customers']);timestamp=f'{day} {rng.randint(10,20):02d}:{rng.randint(0,59):02d}:{rng.randint(0,59):02d}'
-                    order_id=next_id('order') if online else None
-                    if online:
-                        w.put('online_orders',order_id=order_id,created_at=timestamp,customer_id=cid,division_id=loc,
-                              status=bi('Отменен|Cancelled') if cancelled else bi('Выполнен|Completed'),
-                              delivery_method=bi('Доставка|Delivery') if loc==depot else bi('Самовывоз|Pickup'),order_amount=money(sum(i[1] for i in items)))
-                        for vid,net,_,_ in items:w.put('online_order_items',order_line_id=next_id('order_line'),order_id=order_id,variant_id=vid,quantity=1,line_amount=money(net))
-                    if cancelled:continue
-                    receipt=next_id('receipt');eid=rng.choice(employees[loc])
-                    w.put('receipts',receipt_id=receipt,sold_at=timestamp,division_id=loc,employee_id=eid,customer_id=cid,
-                          channel=bi('Онлайн|Online') if online else bi('Магазин|Store'),order_id=order_id)
-                    if not online:offline[store]+=1
-                    bucket=monthly[day.replace(day=1),loc];bucket[1]+=1;bucket[2].add(day)
-                    for vid,net,disc,promo in items:
-                        sid=next_id('sale');v=variants[vid]
-                        w.put('sales',sale_id=sid,receipt_id=receipt,sale_date=str(day),division_id=loc,employee_id=eid,variant_id=vid,
-                              promotion_id=promo,quantity=1,unit_price=money(v['price']),discount_amount=money(disc),revenue=money(net),cost_amount=money(v['cost']))
-                        move(day,loc,vid,-1,'Продажа|Sale',sid);bucket[0]+=net
-                        due=day+dt.timedelta(days=rng.randint(1,14))
-                        if rng.random()<.025:returns_due[due].append(dict(sale_id=sid,loc=loc,vid=vid,qty=1,revenue=net,cost=v['cost']))
-                    if rng.random()<.12:
-                        due=day+dt.timedelta(days=rng.randint(0,5))
-                        review_due[due].append((receipt,loc,cid))
-            for receipt,loc,cid in review_due.pop(day,[]):
-                bad=rng.random()<(.55 if loc==2 else .16)
-                topic=bi('Обслуживание|Service') if bad else bi('Качество изделия|Product quality')
-                text=bi('Долго ждали консультанта. Хотелось бы более внимательного обслуживания.|We waited a long time for a consultant. More attentive service would help.') if bad else bi('Украшение понравилось, размер подошел. Консультант помог с выбором.|I liked the jewellery and the size fitted. The consultant helped me choose.')
-                w.put('customer_reviews',review_id=next_id('review'),receipt_id=receipt,review_date=str(day),division_id=loc,customer_id=cid,
-                      rating=rng.choice([1,2,3]) if bad else rng.choice([4,5]),topic=topic,text=text)
-            for loc in range(1,n+1):
-                w.put('store_traffic',visit_date=str(day),division_id=loc,visitors=max(offline[loc],int(offline[loc]/rng.uniform(.08,.18))+rng.randint(5,20)))
-            for (loc,vid),qty in stock.items():
-                w.put('inventory',snapshot_date=str(day),division_id=loc,variant_id=vid,on_hand=qty,reserved=0,available=qty)
-            if daynumber%100==0:print(f'Synthetic ledger: {day}, {w.counts["sales"]} sale lines, {w.counts["inventory"]} stock snapshots',flush=True)
-            day+=dt.timedelta(days=1)
-        for (month,loc),(revenue,receipts,dates) in sorted(monthly.items()):
-            observed=(min(end,month.replace(day=calendar.monthrange(month.year,month.month)[1]))-max(start,month)).days+1
-            scale=calendar.monthrange(month.year,month.month)[1]/observed
-            target_factor=.9 if loc==1 else 1.18 if loc==2 else 1+(loc%5-2)*.04
-            w.put('sales_plans',month=str(month),division_id=loc,revenue_target=money(int(revenue*scale*target_factor)),receipt_target=max(1,int(receipts*scale*target_factor)))
-    finally:
-        w.close()
-    manifest={'schema_version':1,'config':config,'row_counts':{t.key:w.counts[t.key] for t in TABLES},'files':{},
-              'facts':'synthetic; matched RU/EN IDs and numeric values; monetary values RUB',
-              'limitations':['same-day finalised orders; end-of-day reservations are zero',
-                             'no serialized item IDs, tax accounting or SCD employee history',
-                             'monthly targets calibrated from synthetic actuals; not an independent forecast',
-                             'returns are simulated events, not a legal return policy']}
-    for lang in ('ru','en'):
-        for t in TABLES:
-            path=Path(output)/lang/f'{t.key}.jsonl.gz'
-            manifest['files'][f'{lang}/{t.key}']=hashlib.sha256(path.read_bytes()).hexdigest()
-    (Path(output)/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
+def build(config,output,render_docs=True):
+    if config['stores']<100 or config['employees_per_store']<10:raise ValueError('Нужно >=100 магазинов и >=10 сотрудников на магазин')
+    start=dt.date.fromisoformat(config['start_date']);end=dt.date.fromisoformat(config['end_date'])
+    if end<start or end>dt.date.today():raise ValueError('Некорректный период')
+    rng=np.random.default_rng(config['seed']);w=Writer(output)
+    nodes=[];node_by_id={};employees=[];staff=defaultdict(list)
+    roots=['Лазур','Янтар','Искр','Светл','Рос','Зор','Ветр','Луч','Мир','Снеж','Злат','Серебр']
+    def person(i):
+        # ФИО не берутся из кадровой системы; комбинации строятся независимо.
+        male_names=['Алексей','Михаил','Илья','Даниил','Роман','Павел','Виктор','Олег','Никита','Антон']
+        female_names=['Анна','Мария','Елена','Ольга','Ирина','Наталья','Вера','Алина','Дарья','Светлана']
+        male_fathers=['Андреевич','Викторович','Игоревич','Павлович','Олегович','Романович','Сергеевич','Данилович','Алексеевич','Михайлович','Ильич','Евгеньевич','Никитич']
+        female_fathers=['Андреевна','Викторовна','Игоревна','Павловна','Олеговна','Романовна','Сергеевна','Даниловна','Алексеевна','Михайловна','Ильинична','Евгеньевна','Никитична']
+        surnames=[a+b for a in roots for b in ['озеров','огорский','олесов','оградов','оцветов','опольский','олучев','одольский','оветров','обережный','окаменев','оладов']]
+        k=i-1;female=k%3!=0
+        surname=surnames[k%len(surnames)]
+        if female:
+            surname=surname[:-2]+'ая' if surname.endswith(('ий','ый')) else surname+'а'
+        names=female_names if female else male_names
+        fathers=female_fathers if female else male_fathers
+        return f'{surname} {names[(k//len(surnames))%len(names)]} {fathers[(k//(len(surnames)*len(names)))%len(fathers)]}'
+    def employee(node,role,boss=None,hire=None,termination=None,part=False):
+        eid=f'EMP-{len(employees)+1:05d}'
+        row=[eid,person(len(employees)+1),node,boss,role,'Неполная' if part else 'Полная','0.50' if part else '1.00',str(hire or start-dt.timedelta(days=400)),str(termination) if termination else None]
+        employees.append(row);staff[node].append(row);return eid
+    def node(code,name,parent,kind,territory=None,branch=None,city=None,format=None,area=0,opened=None):
+        parent_boss=node_by_id[parent][-1] if parent else None
+        manager=employee(code,{'Компания':'Генеральный директор','Территория':'Директор территории','Филиал':'Директор филиала','Магазин':'Директор магазина','Склад':'Начальник склада','Офис':'Руководитель службы'}[kind],parent_boss,opened)
+        row=[code,name,parent,kind,territory,(node_by_id[territory][1] if territory in node_by_id else name) if territory else None,branch,(node_by_id[branch][1] if branch in node_by_id else name) if branch else None,city,format,money(area),str(opened or start-dt.timedelta(days=700)),None,manager]
+        nodes.append(row);node_by_id[code]=row;return row
+    node('COMP','Ювелирная сеть «Люменора» — вымышленная компания',None,'Компания',opened=start-dt.timedelta(days=4000))
+    for t in range(4):
+        tid=f'TD-{t+1:02d}';node(tid,f'Вымышленная территория {roots[t]}ия','COMP','Территория',tid,opened=start-dt.timedelta(days=3500))
+        for b in range(3):
+            bid=f'BR-{t*3+b+1:02d}';node(bid,f'Вымышленный филиал {roots[t*3+b]}ория',tid,'Филиал',tid,bid,opened=start-dt.timedelta(days=3000))
+    shops=[]
+    for i in range(config['stores']):
+        bid=f'BR-{i%12+1:02d}';tid=f'TD-{(i%12)//3+1:02d}'
+        opened=start-dt.timedelta(days=365+int(rng.integers(0,1200))) if i<90 else start+dt.timedelta(days=(i-89)*24)
+        shop=node(f'SH-{i+1:03d}',f'Салон «{roots[i%12]}ория-{i+1:03d}»',bid,'Магазин',tid,bid,f'Вымышленный город {roots[(i//3)%12]}олесье-{i//3+1:02d}',str(rng.choice(['ТЦ','Улица','Флагман'],p=[.58,.32,.10])),int(rng.integers(3500,19000)),opened)
+        shops.append(shop)
+        for j in range(config['employees_per_store']-1):
+            termination=dt.date(2026,5,15) if j==10 and i%4==0 else None
+            employee(shop[0],'Старший продавец' if j==0 else 'Продавец-консультант',shop[-1],max(opened,start-dt.timedelta(days=int(rng.integers(1,700)))),termination,j>=9)
+    node('WH-001','Центральный склад «Светохранилище»','COMP','Склад')
+    for office in ['Аналитика','Финансы','Кадровая служба']:
+        o=node(f'OF-{len(nodes):03d}','Служба «'+office+'»','COMP','Офис')
+        for j in range(4):employee(o[0],'Специалист',o[-1])
+    products={};article_skus=[]
+    groups=['Кольца','Серьги','Цепи','Браслеты','Подвески']
+    for i in range(config['articles']):
+        group=groups[i%5];gold=bool(rng.random()<.64)
+        stone=str(rng.choice(['Без вставки','Фианит','Бриллиант','Жемчуг'],p=[.38,.40,.14,.08]))
+        if not gold and stone=='Бриллиант':stone='Фианит'
+        weight=round(float(rng.lognormal(1.0,.48)),3)
+        base=int(round(float(rng.lognormal(math.log(23000 if gold else 3800),.48))/10))*1000
+        if stone=='Бриллиант':base*=2
+        cost=int(base*float(rng.uniform(.32,.54)))
+        article=f'LM-{i+1:04d}';sizes=[16.,17.,18.] if group=='Кольца' else [45.,50.] if group=='Цепи' else [17.,19.] if group=='Браслеты' else [None]
+        skus=[]
+        for size in sizes:
+            sku=article+('-БР' if size is None else '-'+str(int(size)))
+            scale=1 if size is None else 1+(size-sizes[0])*.012
+            p=int(round(base*scale));c=int(round(cost*scale))
+            row=[sku,article,None if size is None else f'{size:.2f}',f'{group} «{roots[i%12]}овый свет» {sku}','Украшения',group,'Золото' if gold else 'Серебро',str(rng.choice(['Желтый','Белый','Красный'])) if gold else 'Белый',585 if gold else 925,stone,f'Коллекция «{roots[(i//5)%12]}ея»',f'{weight*scale:.3f}',money(p),money(c)]
+            products[sku]={'row':row,'price':p,'cost':c};skus.append(sku)
+            w.row('спр_Товары',row)
+        article_skus.append(skus)
+    for row in nodes:w.row('спр_Подразделения',row)
+    for row in employees:w.row('спр_Сотрудники',row)
+    assortments={};scales={};conversions={};targets={}
+    coverage=rng.permutation(len(article_skus)) if config.get('cover_catalog') else None
+    per_shop=math.ceil(len(article_skus)/len(shops))
+    if config.get('cover_catalog') and config['assortment_articles_per_store']<per_shop:
+        raise ValueError('Ассортимент магазинов недостаточен для покрытия каталога')
+    for shop_index,shop in enumerate(shops):
+        code=shop[0]
+        size=min(config['assortment_articles_per_store'],len(article_skus))
+        if coverage is None:
+            ix=rng.choice(len(article_skus),size=size,replace=False)
+        else:
+            mandatory=coverage[shop_index*per_shop:(shop_index+1)*per_shop]
+            candidates=np.setdiff1d(np.arange(len(article_skus)),mandatory)
+            extra=rng.choice(candidates,size=size-len(mandatory),replace=False)
+            ix=np.concatenate((mandatory,extra))
+        assortments[code]=[sku for j in sorted(ix) for sku in article_skus[j]]
+        scales[code]=float(rng.lognormal(0,.36))*(float(shop[10])/90)**.22
+        conversions[code]=float(rng.beta(18,120))
+        targets[code]=float(rng.uniform(.92,1.13))
+    stock={('WH-001',sku):int(rng.integers(config.get('warehouse_initial_min',400),config.get('warehouse_initial_max',700))) for sku in products}
+    reserves=defaultdict(int);events=defaultdict(list);returns=defaultdict(list)
+    line_id=0;receipt_id=0;order_id=0
+    for di in range((end-start).days+1):
+        day=start+dt.timedelta(days=di);date=str(day);season,campaign=calendar(day)
+        trend=1+di/365*.045
+        price_factor=1+di/365*.055
+        flow=defaultdict(lambda:[0,0,0,0,0]) # external, transfer in, transfer out, sold, returned
+        opening=dict(stock)
+        def ensure(code,sku,need):
+            key=(code,sku);free=stock.get(key,0)-reserves[key]
+            if free>=need:return
+            qty=max(need-free,int(rng.integers(4,12)))
+            warehouse=('WH-001',sku)
+            if stock[warehouse]<qty:
+                supply=qty-stock[warehouse]+int(rng.integers(200,500))
+                stock[warehouse]+=supply;flow[warehouse][0]+=supply
+            stock[warehouse]-=qty;flow[warehouse][2]+=qty
+            stock[key]=stock.get(key,0)+qty;flow[key][1]+=qty
+        def seller(code):
+            active=[e[0] for e in staff[code] if e[7]<=date and (e[8] is None or date<=e[8])]
+            return str(rng.choice(active))
+        def sale(code,items,channel,hour,order=None,receipt=None):
+            nonlocal line_id,receipt_id
+            if receipt is None:
+                receipt_id+=1;receipt=f'CHK-{receipt_id:010d}'
+            operation=int(receipt.rsplit('-',1)[1])
+            emp=seller(code);payment=str(rng.choice(['Карта','СБП','Наличные','Рассрочка'],p=[.53,.29,.14,.04]))
+            for position,item in enumerate(items,1):
+                sku,qty,price,discount=item
+                ensure(code,sku,qty)
+                key=(code,sku);stock[key]-=qty;flow[key][3]+=qty
+                line_id+=1
+                row=[date,f'{date} {hour:02d}:{int(rng.integers(0,60)):02d}:00',code,line_id,operation,receipt,position,emp,sku,qty,money(price),money(discount),money(qty*price-discount),money(qty*products[sku]['cost']),channel,'Продажа',order,None,payment,campaign]
+                w.row('Продажи_full',row)
+                if rng.random()<.027:
+                    rd=day+dt.timedelta(days=int(rng.integers(1,22)))
+                    if rd<=end:returns[rd].append(row)
+            return receipt
+        # Возвраты прошлых дней: полная строка, максимум один возврат на строку.
+        for original in returns.pop(day,[]):
+            code,sku=original[2],original[8];qty=original[9]
+            stock[(code,sku)]+=qty;flow[(code,sku)][4]+=qty
+            line_id+=1;receipt_id+=1
+            row=list(original);row[:8]=[date,f'{date} 12:00:00',code,line_id,receipt_id,f'RET-{receipt_id:010d}',1,seller(code)]
+            row[9]=-qty
+            for idx in [11,12,13]:row[idx]=money(-int(Decimal(original[idx])*100))
+            row[15]='Возврат';row[17]=original[3]
+            w.row('Продажи_full',row)
+        # Заказы прошлых дней выдают или отменяют с освобождением резерва.
+        def complete(event):
+            code,number,items,status,check=event
+            for sku,qty,price,discount in items:reserves[(code,sku)]-=qty
+            if status=='Выдан':sale(code,items,'Онлайн',int(rng.integers(10,22)),number,check)
+        for event in events.pop(day,[]):complete(event)
+        for shop in shops:
+            code=shop[0]
+            if date<shop[11]:continue
+            if (code,assortments[code][0]) not in stock:
+                for sku in assortments[code]:ensure(code,sku,int(rng.integers(3,10)))
+            mean_visits=88*scales[code]*season*trend
+            conversion=conversions[code]
+            # План строится от ожидания, независимо от фактических случайных счетчиков.
+            expected_checks=mean_visits*conversion
+            avg_price=sum(products[s]['price'] for s in assortments[code])/len(assortments[code])*price_factor*.86
+            plan_revenue=expected_checks*1.24*avg_price*.973*targets[code]
+            w.row('Планы',[date,code,money(round(plan_revenue)),money(round(plan_revenue*.23)),round(mean_visits*targets[code]),round(expected_checks*targets[code]),round(expected_checks*1.24*targets[code])])
+            # Gamma–Poisson mixture (negative binomial) + multinomial часовой профиль.
+            total=int(rng.negative_binomial(22,22/(22+mean_visits)))
+            hourly=rng.multinomial(total,np.array([.045,.065,.075,.08,.08,.075,.08,.10,.12,.115,.10,.065]))
+            def basket():
+                count=int(rng.choice([1,2,3],p=[.79,.19,.02]))
+                chosen=rng.choice(assortments[code],size=count,replace=False)
+                result=[]
+                for sku in chosen:
+                    qty=2 if rng.random()<.025 else 1
+                    price=round(products[sku]['price']*price_factor)
+                    rate=float(rng.beta(2.0,10.0))+(0.07 if campaign else 0)
+                    discount=round(qty*price*min(rate,.60))
+                    result.append((str(sku),qty,price,discount))
+                return result
+            for offset,visitors in enumerate(hourly):
+                hour=offset+10;visitors=int(visitors)
+                w.row('Трафик',[date,code,hour,visitors])
+                for _ in range(int(rng.binomial(visitors,conversion))):sale(code,basket(),'Розница',hour)
+            for _ in range(int(rng.poisson(expected_checks*.23))):
+                order_id+=1;number=f'WEB-{order_id:010d}'
+                items=basket();cancelled=bool(rng.random()<.15)
+                delay=int(rng.choice([0,1,2,3,5],p=[.28,.30,.23,.14,.05]));due=day+dt.timedelta(days=delay)
+                status='В обработке' if due>end else 'Отменен' if cancelled else 'Выдан'
+                check=None
+                if status=='Выдан':receipt_id+=1;check=f'CHK-{receipt_id:010d}'
+                delivery=str(rng.choice(['Самовывоз','Курьер'],p=[.73,.27]));source=str(rng.choice(['Сайт','Приложение'],p=[.55,.45]))
+                for pos,(sku,qty,price,discount) in enumerate(items,1):
+                    ensure(code,sku,qty);reserves[(code,sku)]+=qty
+                    w.row('Онлайн заказы',[date,number,pos,code,sku,qty,money(qty*price-discount),status,str(due) if due<=end else None,check,delivery,source])
+                event=(code,number,items,status,check)
+                if due==day:complete(event)
+                elif due<=end:events[due].append(event)
+        for key,balance in stock.items():
+            code,sku=key;external,tin,tout,sold,returned=flow[key];begin=opening.get(key,0)
+            if balance!=begin+external+tin-tout-sold+returned:raise AssertionError('Нарушен баланс')
+            if not 0<=reserves[key]<=balance:raise AssertionError('Некорректный резерв')
+            w.row('Остатки_исторические',[date,code,sku,begin,external,tin,tout,sold,returned,balance,reserves[key],balance-reserves[key],money(balance*products[sku]['cost'])])
+        if di%90==0:print(f'{date}: продажи {w.counts["Продажи_full"]:,}',flush=True)
+    w.close()
+    manifest={'schema_version':2,'language':'ru','config':config,'row_counts':dict(w.counts),'python':platform.python_version(),'numpy':np.__version__,'bit_generator':'PCG64','files':{t:hashlib.sha256((output/(t+'.jsonl.gz')).read_bytes()).hexdigest() for t in TABLES},'source_rows_used':0,'limitations':['Структура корпоративных остатков и заказов недоступна по правам; эти две таблицы спроектированы по требованиям.','Сезонность и параметры — сценарная модель, не статистическая оценка компании.','Постоянное назначение сотрудников без кадровой истории переводов.','Все магазины используют Europe/Moscow.','Физический товар не имеет поштучных УИН; остатки на размерный SKU.']}
+    (output/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+    if render_docs:render(output,manifest)
     return manifest
+
+def render(output,manifest):
+    folder=BASE/'sql';folder.mkdir(exist_ok=True)
+    (folder/'ru.sql').write_text('-- Synthetic retail database schema.\n'+';\n\n'.join(ddl(t) for t in TABLES)+';\n')
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config',type=Path,default=BASE/'config.json')
+    parser.add_argument('--output',type=Path,required=True)
+    args=parser.parse_args();build(json.loads(args.config.read_text()),args.output)

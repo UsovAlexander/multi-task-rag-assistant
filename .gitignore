@@ -2,6 +2,9 @@
 /retail_data/.venv/
 /retail_data/.env
 /retail_data/output/
+/wiki/
+/raw/
+AGENTS.md
 __pycache__/
 *.pyc
 /.obsidian/
