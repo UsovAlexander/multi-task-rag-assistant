@@ -1,0 +1,484 @@
+{
+  "version": "1.0",
+  "updated_at": "2026-11-29",
+  "content_selector": "article",
+  "documents": [
+    {
+      "document_id": "confluence:index",
+      "title": "Главная",
+      "path": "index.html",
+      "language": "ru",
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "synthetic_retail_docs",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [],
+      "sha256": "f8dcfc8e465c191dd22c9ec7379bf929ad4359ee9a99ed36038788e6286b51a1",
+      "chunk_selector": "article"
+    },
+    {
+      "document_id": "confluence:database:index",
+      "title": "База данных",
+      "path": "database/index.html",
+      "language": "ru",
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "synthetic_retail_docs",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [
+        "retail_data/schema.py",
+        "retail_data/en_sync.py",
+        "retail_data/config.json"
+      ],
+      "sha256": "82671b7b4944d6f827d31e99926337865a07397c6bd27abef0a4a7decbcda0a5",
+      "chunk_selector": "article"
+    },
+    {
+      "document_id": "confluence:database:tables:divisions",
+      "title": "спр_Подразделения",
+      "path": "database/tables/divisions.html",
+      "language": "ru",
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "synthetic_retail_docs",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [
+        "retail_data/schema.py",
+        "retail_data/en_sync.py",
+        "retail_data/generate.py"
+      ],
+      "sha256": "2e2fab4873d7173dd0fa83127f5dd1d35aa3b4025bb7c16a453dc82b821812de",
+      "chunk_selector": "article"
+    },
+    {
+      "document_id": "confluence:database:tables:employees",
+      "title": "спр_Сотрудники",
+      "path": "database/tables/employees.html",
+      "language": "ru",
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "synthetic_retail_docs",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [
+        "retail_data/schema.py",
+        "retail_data/en_sync.py",
+        "retail_data/generate.py"
+      ],
+      "sha256": "026a5c71ba23cb76c9539b30153e48072ff49b4edaa1ea88d6d1dd6eac8bb2c3",
+      "chunk_selector": "article"
+    },
+    {
+      "document_id": "confluence:database:tables:products",
+      "title": "спр_Товары",
+      "path": "database/tables/products.html",
+      "language": "ru",
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "synthetic_retail_docs",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [
+        "retail_data/schema.py",
+        "retail_data/en_sync.py",
+        "retail_data/generate.py"
+      ],
+      "sha256": "8c4792c6a88605b21ab0181123dc513a5523ba079f5e9bceafedcfce08972897",
+      "chunk_selector": "article"
+    },
+    {
+      "document_id": "confluence:database:tables:sales",
+      "title": "Продажи_full",
+      "path": "database/tables/sales.html",
+      "language": "ru",
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "synthetic_retail_docs",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [
+        "retail_data/schema.py",
+        "retail_data/en_sync.py",
+        "retail_data/generate.py"
+      ],
+      "sha256": "492a1ecbb4a88ab5294b69e1b5d3dc5e9bd314b76b925b9b2197dab5dea6279d",
+      "chunk_selector": "article"
+    },
+    {
+      "document_id": "confluence:database:tables:sales_plans",
+      "title": "Планы",
+      "path": "database/tables/sales_plans.html",
+      "language": "ru",
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "synthetic_retail_docs",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [
+        "retail_data/schema.py",
+        "retail_data/en_sync.py",
+        "retail_data/generate.py"
+      ],
+      "sha256": "3b5dbf5c54c7066b19554ec4ff123292218de4ecbbf86cab7b6e03aca44bc7d6",
+      "chunk_selector": "article"
+    },
+    {
+      "document_id": "confluence:database:tables:store_traffic",
+      "title": "Трафик",
+      "path": "database/tables/store_traffic.html",
+      "language": "ru",
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "synthetic_retail_docs",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [
+        "retail_data/schema.py",
+        "retail_data/en_sync.py",
+        "retail_data/generate.py"
+      ],
+      "sha256": "93e3c421aff6260653a29af0dd60ac448ab5d858f989420be0253060301037a1",
+      "chunk_selector": "article"
+    },
+    {
+      "document_id": "confluence:database:tables:online_orders",
+      "title": "Онлайн заказы",
+      "path": "database/tables/online_orders.html",
+      "language": "ru",
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "synthetic_retail_docs",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [
+        "retail_data/schema.py",
+        "retail_data/en_sync.py",
+        "retail_data/generate.py"
+      ],
+      "sha256": "069589ff3005b42579386a577f82856ae7d5f6d749b15b9222539bc9e62a0029",
+      "chunk_selector": "article"
+    },
+    {
+      "document_id": "confluence:database:tables:inventory",
+      "title": "Остатки_исторические",
+      "path": "database/tables/inventory.html",
+      "language": "ru",
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "synthetic_retail_docs",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [
+        "retail_data/schema.py",
+        "retail_data/en_sync.py",
+        "retail_data/generate.py"
+      ],
+      "sha256": "0e7831e0edf9f96c82662061bdfe129dddf4a7a5c107779ff299c43ed5fa0af6",
+      "chunk_selector": "article"
+    },
+    {
+      "document_id": "confluence:database:tables:hh_vacancies",
+      "title": "hh_vacancies · вакансии",
+      "path": "database/tables/hh_vacancies.html",
+      "language": "ru",
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "hr_schema",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [],
+      "sha256": "1d7947b11bf65d8fe94b6a491e0f4757049d45b7d956207fafc7350110d0b0e8",
+      "chunk_selector": "article"
+    },
+    {
+      "document_id": "confluence:database:tables:hh_resumes",
+      "title": "hh_resumes · резюме",
+      "path": "database/tables/hh_resumes.html",
+      "language": "ru",
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "hr_schema",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [],
+      "sha256": "8d58253a64dc964a3d1957b8340b0a7f25fc18fefad8af4a00e306075afc7de7",
+      "chunk_selector": "article"
+    },
+    {
+      "document_id": "confluence:database:relationships",
+      "title": "Связи и правила JOIN",
+      "path": "database/relationships.html",
+      "language": "ru",
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "synthetic_retail_docs",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [
+        "retail_data/schema.py",
+        "retail_data/load.py"
+      ],
+      "sha256": "3f7d9c80ff8d933c447c9e34a6964244b293700683744722a5135bdef3565214",
+      "chunk_selector": "article"
+    },
+    {
+      "document_id": "confluence:database:metrics",
+      "title": "Показатели и определения",
+      "path": "database/metrics.html",
+      "language": "ru",
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "synthetic_retail_docs",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [
+        "retail_data/schema.py",
+        "retail_data/generate.py"
+      ],
+      "sha256": "bbf3dc91a773ba9e7a007f94187549b13d58fec69c54a6ac96a9f0f7c4ed5808",
+      "chunk_selector": "article"
+    },
+    {
+      "document_id": "confluence:processes:index",
+      "title": "Бизнес-процессы",
+      "path": "processes/index.html",
+      "language": "ru",
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "synthetic_retail_docs",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [],
+      "sha256": "cdc12454795b00df5a285494e10392137bbcf76b1c68b72309994c534092a80a",
+      "chunk_selector": "article"
+    },
+    {
+      "document_id": "confluence:processes:sales",
+      "title": "Продажа и возврат",
+      "path": "processes/sales.html",
+      "language": "ru",
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "synthetic_retail_docs",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [
+        "retail_data/generate.py",
+        "retail_data/schema.py"
+      ],
+      "sha256": "5839bb90720e9cc14b08c13cdcfa605c13be462b2b55533c48a0993738c803fe",
+      "chunk_selector": "article"
+    },
+    {
+      "document_id": "confluence:processes:online-orders",
+      "title": "Жизненный цикл онлайн-заказа",
+      "path": "processes/online-orders.html",
+      "language": "ru",
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "synthetic_retail_docs",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [
+        "retail_data/generate.py",
+        "retail_data/schema.py"
+      ],
+      "sha256": "34c330db38d80f6d5de82168cbb6bcb81c3f8b8ca1b868fad3757900471264a9",
+      "chunk_selector": "article"
+    },
+    {
+      "document_id": "confluence:processes:inventory",
+      "title": "Движение запасов и наличие",
+      "path": "processes/inventory.html",
+      "language": "ru",
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "synthetic_retail_docs",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [
+        "retail_data/generate.py",
+        "retail_data/schema.py"
+      ],
+      "sha256": "a490b0498e9d4ebfd0baff44ba9e3d98329b9d754096c1029dee717636c89c2c",
+      "chunk_selector": "article"
+    },
+    {
+      "document_id": "confluence:about",
+      "title": "Как вести базу знаний",
+      "path": "about.html",
+      "language": "ru",
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "synthetic_retail_docs",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [],
+      "sha256": "75fe6971de7a3a94583b915ba8f8ef9ae1fac4442ed4fa6c57cb32e89e1e2d03",
+      "chunk_selector": "article"
+    },
+    {
+      "document_id": "confluence:applications:index",
+      "title": "Сервисы Streamlit",
+      "path": "applications/index.html",
+      "language": "ru",
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "access_scope": "company_applications_docs",
+      "source_databases": [],
+      "source_project": "company_streamlit_portal",
+      "source_files": [
+        "app_main.py",
+        "services/ab_test_analysis.py",
+        "services/article_speed.py",
+        "services/barcode_moving.py",
+        "services/checklists.py",
+        "services/competitor_analogs.py",
+        "services/data_quality.py",
+        "services/exp_personal_recommendations.py",
+        "services/gold_assistant_bot_monitoring.py",
+        "services/home.py",
+        "services/hotline.py",
+        "services/lfl_report.py",
+        "services/manual_recommendations.py",
+        "services/marketplace_order_matrix.py",
+        "services/marketplace_subsort.py",
+        "services/marketplaces_repricer.py",
+        "services/order_split.py",
+        "services/ozon_revenue_forecast.py",
+        "services/personal_recommendations.py",
+        "services/photo_embedder.py",
+        "services/planogram_detection.py",
+        "services/planogram_editor.py",
+        "services/pricing_upload.py",
+        "services/recsys_monitoring.py",
+        "services/revenue_dynamics.py",
+        "services/revenue_forecast.py",
+        "services/secret_box.py",
+        "services/section_access.py",
+        "services/shifts_exchange.py",
+        "services/shifts_exchange_agglo.py",
+        "services/shifts_exchange_db.py",
+        "services/sms_data_upload.py",
+        "services/sms_model_retail.py",
+        "services/sms_pool_lombard.py",
+        "services/sms_pool_retail.py",
+        "services/staff_schedule.py",
+        "services/stone_info.py",
+        "services/store_assistant.py",
+        "services/store_map.py",
+        "services/test.py",
+        "services/usage_monitoring.py",
+        "services/znp.py"
+      ],
+      "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
+      "chunk_selector": "article",
+      "sha256": "b57ed7769040838277dd21b9538464f5f4788fc5dbca73c55807634851a84b99",
+      "source_file_sha256": {
+        "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
+        "services/ab_test_analysis.py": "777dd0895e68c3be784b405bc04890e4210001835103c3940bc489a3c6406f28",
+        "services/article_speed.py": "dd99ed1ffbd2b2bf4ad417ffd1ead3a32a3b1ffcc3f603d9310f5ae22b500cf0",
+        "services/barcode_moving.py": "99fa607d42612b60eac601a30f0fce79ef3c13e6d8631fdf2d5f151fc0025b4d",
+        "services/checklists.py": "3cbe7f6c95f90f6e46cb93d748e2af457a3dca5d2e888d28e7a47821345c374a",
+        "services/competitor_analogs.py": "e6aa085c0555466ab2c810e0038cb7fb5383899831b8f17e09ce2da5ecf41a1c",
+        "services/data_quality.py": "85d29a5d9ad95578e515f5c43644428fef5ed9e6aa3a7189333a4aaaf052f7db",
+        "services/exp_personal_recommendations.py": "9d2817111a10c5e6aab4222b57f9149ec896e1b1f43472a574fb6119d77c0b6e",
+        "services/gold_assistant_bot_monitoring.py": "b27e6227571856206e454d30caeb83c6fc872b3eacbd570ab6c5b47269908ef2",
+        "services/home.py": "37c99556f249284e590ae29c5f5b141fe4c8a8d34d29f655633cb8a92d0ecfd6",
+        "services/hotline.py": "743a64024e43c311d19e40e05d40567b007f1a2cde6f47a9a500de5d03b683a9",
+        "services/lfl_report.py": "44638486abcc5b6fba8a16387b43ca855c34429eafbff6ddbb469db6166add15",
+        "services/manual_recommendations.py": "b5cfdf0f1f4c037bfe0d1b06f435ffc00f32fb760fa168b1b2bb8bae4d1bf053",
+        "services/marketplace_order_matrix.py": "7949b5264167f5d305c11a281abb08ed37a89f02ecdc5d0fbd25e354c9aa28f5",
+        "services/marketplace_subsort.py": "34675ccd0f80f8c994234b17bedda8cb83b28506718f5f9f091bb78333d06e15",
+        "services/marketplaces_repricer.py": "7560b0e10905ef70581e110bdf59e25a223a98d548a1cf6791d44f4377afb376",
+        "services/order_split.py": "7b54c63781bbbe31808ecef39d9e0593724edddedfa254f7c0f446aa25934d80",
+        "services/ozon_revenue_forecast.py": "3446cf4ec3d99bddea132b2ef21aa208f72061e158a3f1b1f5dbad376da978d5",
+        "services/personal_recommendations.py": "475723d9c59832650098cb0aad8dd594776a7501be0ebf8ed1846790cd3bee41",
+        "services/photo_embedder.py": "987cf1fdce1e48624ed63e2bb65547de929c34c0419507b99d05f7aae3d408bb",
+        "services/planogram_detection.py": "cce3671dd6ce796f31b5934fbbcc546c905415e8f2f981417e2eeaaa6fdd96cb",
+        "services/planogram_editor.py": "c562e6826110ca38f539798f00956ff2aa2fb855497deda69affe7fedb584581",
+        "services/pricing_upload.py": "b632cbc68841bd37dc5214ba6a3e421fef98b4110c194ef02faaa4312175dd5b",
+        "services/recsys_monitoring.py": "c29807c093a08ab23c4ce72ce09db470923a08cc4355bd2494e0d2e4723926b5",
+        "services/revenue_dynamics.py": "845ddaa6eb68e6eb372034433c21adc72e2073ad25413ce835e04723ceb2e084",
+        "services/revenue_forecast.py": "c69ddf8c3753a923f9901b14efe52958a00b4ea0061363f8aeacebd5e0340458",
+        "services/secret_box.py": "59f441b488fca2bd7cd75272e778e054a2de186bd1a4f1f6bed80485ef397341",
+        "services/section_access.py": "1b958c4c580a31ef83ec0fd3f9c2e72b18f4224ec8a89a499f9a7ac6190536b6",
+        "services/shifts_exchange.py": "737bc6f7ef56193fca53d79eaae330d4700428d0137e7f4f23f64dbf54b8957a",
+        "services/shifts_exchange_agglo.py": "f4c6ae9d87dad0f88b84889ac3b6714d6d37abbd740bcb13219d23a6cf600662",
+        "services/shifts_exchange_db.py": "4412e320612b25881b61c00eb3f26762aefef422c5114db5bbbcc9092b49c827",
+        "services/sms_data_upload.py": "0ff39d4768d4cc97a948109a3b2754314049e6d1732d1ee12dc6aa88f07b9b70",
+        "services/sms_model_retail.py": "b5d41dac6f7c7b687be2af5557df7dbe7a014d953f8d14d9c6da7832af27b99d",
+        "services/sms_pool_lombard.py": "cb4f68a31944e5b1c01686ecf7065c4075240dc11472e6b280818892b52f0f08",
+        "services/sms_pool_retail.py": "048fd1159642738b4851ef278e960a16cfa47e391bc35f8017dca27fbe3f8129",
+        "services/staff_schedule.py": "3906e2743c214289a7175edd29eef06e5193f9bec2757343524f885c0e596104",
+        "services/stone_info.py": "637fa5fca2beb99ece4af8d8d8af10f5c71f69f1a790abe4c855a2bda50fe070",
+        "services/store_assistant.py": "aa18f3f6d8c1e7d1c9ddcf3e10c020b16dba6f556c02291f8a03e29e1b5e2ddf",
+        "services/store_map.py": "874029f7043af49c1a64aefb79a66604d5ebf8461d139699e146ae8c96949bdd",
+        "services/test.py": "7ca1afad526d0a3dbadfe51bcc736918611392da00c64d4eae2da1a53605d3e6",
+        "services/usage_monitoring.py": "4bf6564a9994b148618f928c5c2a3a941259f77f7cc1f1f891df50e554319851",
+        "services/znp.py": "4c7ee7583be4d26904d12a2e11a8190d4d60eabd2b4ec2babcf7725bb686f0ae"
+      },
+      "review_depth": "Menu registration, home catalog, static AST inspection of entry points/UI/docstrings, and selected implementation/wiki sections. No runtime or dependency audit."
+    }
+  ]
+}

@@ -11,7 +11,7 @@ AI-ассистент для анализа корпоративных данн�
 ![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Data](https://img.shields.io/badge/data-RU_%2F_EN-0f766e?style=flat-square)
 
-[О проекте](#о-проекте) · [Архитектура](#архитектура) · [Этапы](#этапы-проекта) · [Стек](#инструменты) · [Данные](#данные) · [Запуск](#быстрый-старт) · [Ресурсы](#ресурсы)
+[О проекте](#о-проекте) · [Архитектура](#архитектура) · [Этапы](#этапы-проекта) · [Стек](#инструменты) · [Данные](#данные) · [Запуск](#быстрый-старт) · [База знаний](#база-знаний) · [Ресурсы](#ресурсы)
 
 </div>
 
@@ -143,11 +143,30 @@ retail_data/.venv/bin/python -m unittest discover -s retail_data/tests -v
 
 **[Инструкция этапа данных](retail_data/README.md)** · **[Как увеличить объем данных](retail_data/ADD_DATA.md)**
 
+## База знаний
+
+**[Confluence — Главная](Confluence/index.html)** — локальные HTML-страницы проекта с разделами и перекрестными ссылками.
+
+- [База данных](Confluence/database/index.html): все восемь розничных таблиц и две HH-таблицы, поля RU/EN, ключи и примеры SQL.
+- [Связи и правила JOIN](Confluence/database/relationships.html), [показатели](Confluence/database/metrics.html).
+- [Бизнес-процессы](Confluence/processes/index.html): продажи, возвраты, онлайн-заказы и запасы в текущей модели.
+- [Приложения компании](Confluence/applications/index.html): каталог 40 сервисов Streamlit, их назначение, входные данные и действия.
+- [Правила наполнения](Confluence/about.html): новые страницы, метаданные и контракт для будущего chunking.
+
+Можно открыть `Confluence/index.html` напрямую или запустить локальный просмотр:
+
+```bash
+python3 -m http.server 8091 --bind 127.0.0.1 --directory Confluence
+```
+
+Страницы предназначены для будущего RAG-корпуса; chunking и индексация еще не реализованы. Рабочая wiki разработки остается отдельно и не подменяет этот корпус.
+
 ## Структура репозитория
 
 ```text
 multi-task-rag-assistant/
 ├── README.md
+├── Confluence/              # HTML-база знаний: страницы, связи, процессы
 └── retail_data/              # Самостоятельные инструменты подготовки баз
     ├── generate.py          # Генерация синтетической истории
     ├── schema.py            # Русская схема и DDL
