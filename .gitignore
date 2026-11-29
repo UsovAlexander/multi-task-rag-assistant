@@ -8,3 +8,4 @@ AGENTS.md
 __pycache__/
 *.pyc
 /.obsidian/
+.DS_Store
