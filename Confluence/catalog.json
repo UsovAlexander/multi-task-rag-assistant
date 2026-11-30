@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-11-30",
   "content_selector": "article",
   "documents": [
     {
@@ -8,8 +8,8 @@
       "title": "Главная",
       "path": "index.html",
       "language": "ru",
-      "version": "1.0",
-      "updated_at": "2026-11-29",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
       "data_cutoff": "2026-11-28",
       "access_scope": "synthetic_retail_docs",
       "source_databases": [
@@ -17,7 +17,7 @@
         "retail_data_en"
       ],
       "source_files": [],
-      "sha256": "f8dcfc8e465c191dd22c9ec7379bf929ad4359ee9a99ed36038788e6286b51a1",
+      "sha256": "27ca4efb5962f2b72fdad47ef53a8951503fc06aff7358fe6d4b03ef870eb5f4",
       "chunk_selector": "article"
     },
     {
@@ -25,8 +25,8 @@
       "title": "База данных",
       "path": "database/index.html",
       "language": "ru",
-      "version": "1.0",
-      "updated_at": "2026-11-29",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
       "data_cutoff": "2026-11-28",
       "access_scope": "synthetic_retail_docs",
       "source_databases": [
@@ -38,7 +38,7 @@
         "retail_data/en_sync.py",
         "retail_data/config.json"
       ],
-      "sha256": "82671b7b4944d6f827d31e99926337865a07397c6bd27abef0a4a7decbcda0a5",
+      "sha256": "e5bd45c29104d56ce395052b073449347902118435796acafd03133a6f76f605",
       "chunk_selector": "article"
     },
     {
@@ -46,8 +46,8 @@
       "title": "спр_Подразделения",
       "path": "database/tables/divisions.html",
       "language": "ru",
-      "version": "1.0",
-      "updated_at": "2026-11-29",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
       "data_cutoff": "2026-11-28",
       "access_scope": "synthetic_retail_docs",
       "source_databases": [
@@ -59,7 +59,7 @@
         "retail_data/en_sync.py",
         "retail_data/generate.py"
       ],
-      "sha256": "2e2fab4873d7173dd0fa83127f5dd1d35aa3b4025bb7c16a453dc82b821812de",
+      "sha256": "f39c207d3a047712cc0c3765106874393441f4fa8d94f676c685318e3de3f1cc",
       "chunk_selector": "article"
     },
     {
@@ -67,8 +67,8 @@
       "title": "спр_Сотрудники",
       "path": "database/tables/employees.html",
       "language": "ru",
-      "version": "1.0",
-      "updated_at": "2026-11-29",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
       "data_cutoff": "2026-11-28",
       "access_scope": "synthetic_retail_docs",
       "source_databases": [
@@ -80,7 +80,7 @@
         "retail_data/en_sync.py",
         "retail_data/generate.py"
       ],
-      "sha256": "026a5c71ba23cb76c9539b30153e48072ff49b4edaa1ea88d6d1dd6eac8bb2c3",
+      "sha256": "704170ff04503e9da53d79aa0ad808dfd61f2d10ea10b02b71cec9529cd914ca",
       "chunk_selector": "article"
     },
     {
@@ -88,8 +88,8 @@
       "title": "спр_Товары",
       "path": "database/tables/products.html",
       "language": "ru",
-      "version": "1.0",
-      "updated_at": "2026-11-29",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
       "data_cutoff": "2026-11-28",
       "access_scope": "synthetic_retail_docs",
       "source_databases": [
@@ -101,7 +101,7 @@
         "retail_data/en_sync.py",
         "retail_data/generate.py"
       ],
-      "sha256": "8c4792c6a88605b21ab0181123dc513a5523ba079f5e9bceafedcfce08972897",
+      "sha256": "9be2f18a3a3d7db10d4f92e073158e1df8d1c4e4ee8b6f07381c57d10cebda2e",
       "chunk_selector": "article"
     },
     {
@@ -109,8 +109,8 @@
       "title": "Продажи_full",
       "path": "database/tables/sales.html",
       "language": "ru",
-      "version": "1.0",
-      "updated_at": "2026-11-29",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
       "data_cutoff": "2026-11-28",
       "access_scope": "synthetic_retail_docs",
       "source_databases": [
@@ -122,7 +122,7 @@
         "retail_data/en_sync.py",
         "retail_data/generate.py"
       ],
-      "sha256": "492a1ecbb4a88ab5294b69e1b5d3dc5e9bd314b76b925b9b2197dab5dea6279d",
+      "sha256": "030c466237269c4a243d44d5a0fb128dccc1376dd9deb75bce9194708e80a927",
       "chunk_selector": "article"
     },
     {
@@ -130,8 +130,8 @@
       "title": "Планы",
       "path": "database/tables/sales_plans.html",
       "language": "ru",
-      "version": "1.0",
-      "updated_at": "2026-11-29",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
       "data_cutoff": "2026-11-28",
       "access_scope": "synthetic_retail_docs",
       "source_databases": [
@@ -143,7 +143,7 @@
         "retail_data/en_sync.py",
         "retail_data/generate.py"
       ],
-      "sha256": "3b5dbf5c54c7066b19554ec4ff123292218de4ecbbf86cab7b6e03aca44bc7d6",
+      "sha256": "d5a001c32df9b89f471128478fa1fc2ff0e98cc0e398426f56e87824ac72bf59",
       "chunk_selector": "article"
     },
     {
@@ -151,8 +151,8 @@
       "title": "Трафик",
       "path": "database/tables/store_traffic.html",
       "language": "ru",
-      "version": "1.0",
-      "updated_at": "2026-11-29",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
       "data_cutoff": "2026-11-28",
       "access_scope": "synthetic_retail_docs",
       "source_databases": [
@@ -164,7 +164,7 @@
         "retail_data/en_sync.py",
         "retail_data/generate.py"
       ],
-      "sha256": "93e3c421aff6260653a29af0dd60ac448ab5d858f989420be0253060301037a1",
+      "sha256": "f90c7273f13cb1e9a923649d4e48a10f69a57a60c80a88ea6123bf87dfccac87",
       "chunk_selector": "article"
     },
     {
@@ -172,8 +172,8 @@
       "title": "Онлайн заказы",
       "path": "database/tables/online_orders.html",
       "language": "ru",
-      "version": "1.0",
-      "updated_at": "2026-11-29",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
       "data_cutoff": "2026-11-28",
       "access_scope": "synthetic_retail_docs",
       "source_databases": [
@@ -185,7 +185,7 @@
         "retail_data/en_sync.py",
         "retail_data/generate.py"
       ],
-      "sha256": "069589ff3005b42579386a577f82856ae7d5f6d749b15b9222539bc9e62a0029",
+      "sha256": "ce6bc8cafff371b5a0a0d828b62976ce751da85eddcc93a5e5b3d6192bac193f",
       "chunk_selector": "article"
     },
     {
@@ -193,8 +193,8 @@
       "title": "Остатки_исторические",
       "path": "database/tables/inventory.html",
       "language": "ru",
-      "version": "1.0",
-      "updated_at": "2026-11-29",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
       "data_cutoff": "2026-11-28",
       "access_scope": "synthetic_retail_docs",
       "source_databases": [
@@ -206,7 +206,7 @@
         "retail_data/en_sync.py",
         "retail_data/generate.py"
       ],
-      "sha256": "0e7831e0edf9f96c82662061bdfe129dddf4a7a5c107779ff299c43ed5fa0af6",
+      "sha256": "ca753664f21ef6074d1b4c196e535be0575e7ecd25de76b9a601ddd07ea6979a",
       "chunk_selector": "article"
     },
     {
@@ -214,8 +214,8 @@
       "title": "hh_vacancies · вакансии",
       "path": "database/tables/hh_vacancies.html",
       "language": "ru",
-      "version": "1.0",
-      "updated_at": "2026-11-29",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
       "data_cutoff": "2026-11-28",
       "access_scope": "hr_schema",
       "source_databases": [
@@ -223,7 +223,7 @@
         "retail_data_en"
       ],
       "source_files": [],
-      "sha256": "1d7947b11bf65d8fe94b6a491e0f4757049d45b7d956207fafc7350110d0b0e8",
+      "sha256": "a2920a2be3f4b6eacfe0413a00a753d1d8186ae863f9e812354b179a86c81690",
       "chunk_selector": "article"
     },
     {
@@ -231,8 +231,8 @@
       "title": "hh_resumes · резюме",
       "path": "database/tables/hh_resumes.html",
       "language": "ru",
-      "version": "1.0",
-      "updated_at": "2026-11-29",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
       "data_cutoff": "2026-11-28",
       "access_scope": "hr_schema",
       "source_databases": [
@@ -240,7 +240,7 @@
         "retail_data_en"
       ],
       "source_files": [],
-      "sha256": "8d58253a64dc964a3d1957b8340b0a7f25fc18fefad8af4a00e306075afc7de7",
+      "sha256": "02306394a9d601e4abcfc61bd235825707dc919113b20c8dca8fbe628dfb7c5a",
       "chunk_selector": "article"
     },
     {
@@ -248,8 +248,8 @@
       "title": "Связи и правила JOIN",
       "path": "database/relationships.html",
       "language": "ru",
-      "version": "1.0",
-      "updated_at": "2026-11-29",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
       "data_cutoff": "2026-11-28",
       "access_scope": "synthetic_retail_docs",
       "source_databases": [
@@ -260,7 +260,7 @@
         "retail_data/schema.py",
         "retail_data/load.py"
       ],
-      "sha256": "3f7d9c80ff8d933c447c9e34a6964244b293700683744722a5135bdef3565214",
+      "sha256": "2635fcaa6dc9ddf1ee3a437a069d9c105d45b23049242a8efd93944954271b0b",
       "chunk_selector": "article"
     },
     {
@@ -268,8 +268,8 @@
       "title": "Показатели и определения",
       "path": "database/metrics.html",
       "language": "ru",
-      "version": "1.0",
-      "updated_at": "2026-11-29",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
       "data_cutoff": "2026-11-28",
       "access_scope": "synthetic_retail_docs",
       "source_databases": [
@@ -280,7 +280,7 @@
         "retail_data/schema.py",
         "retail_data/generate.py"
       ],
-      "sha256": "bbf3dc91a773ba9e7a007f94187549b13d58fec69c54a6ac96a9f0f7c4ed5808",
+      "sha256": "e2a502827548864d9a6d9aed144a5ffa2bf4a7ed24b3fad1f7f26f23611f358f",
       "chunk_selector": "article"
     },
     {
@@ -288,8 +288,8 @@
       "title": "Бизнес-процессы",
       "path": "processes/index.html",
       "language": "ru",
-      "version": "1.0",
-      "updated_at": "2026-11-29",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
       "data_cutoff": "2026-11-28",
       "access_scope": "synthetic_retail_docs",
       "source_databases": [
@@ -297,7 +297,7 @@
         "retail_data_en"
       ],
       "source_files": [],
-      "sha256": "cdc12454795b00df5a285494e10392137bbcf76b1c68b72309994c534092a80a",
+      "sha256": "b6ce03c673f80763ef4634ac6bd68a66a3b94569f9f22500a1c7bea8d5219cfd",
       "chunk_selector": "article"
     },
     {
@@ -305,8 +305,8 @@
       "title": "Продажа и возврат",
       "path": "processes/sales.html",
       "language": "ru",
-      "version": "1.0",
-      "updated_at": "2026-11-29",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
       "data_cutoff": "2026-11-28",
       "access_scope": "synthetic_retail_docs",
       "source_databases": [
@@ -317,7 +317,7 @@
         "retail_data/generate.py",
         "retail_data/schema.py"
       ],
-      "sha256": "5839bb90720e9cc14b08c13cdcfa605c13be462b2b55533c48a0993738c803fe",
+      "sha256": "8343d8ec83b9372354b5335a13fed3df93b568ca87a17fef64f7ad0e8c8e32f9",
       "chunk_selector": "article"
     },
     {
@@ -325,8 +325,8 @@
       "title": "Жизненный цикл онлайн-заказа",
       "path": "processes/online-orders.html",
       "language": "ru",
-      "version": "1.0",
-      "updated_at": "2026-11-29",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
       "data_cutoff": "2026-11-28",
       "access_scope": "synthetic_retail_docs",
       "source_databases": [
@@ -337,7 +337,7 @@
         "retail_data/generate.py",
         "retail_data/schema.py"
       ],
-      "sha256": "34c330db38d80f6d5de82168cbb6bcb81c3f8b8ca1b868fad3757900471264a9",
+      "sha256": "0bebb13e56b405665ec63e446d1436343e2bc5a54c51c7f88b532a436a663afa",
       "chunk_selector": "article"
     },
     {
@@ -345,8 +345,8 @@
       "title": "Движение запасов и наличие",
       "path": "processes/inventory.html",
       "language": "ru",
-      "version": "1.0",
-      "updated_at": "2026-11-29",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
       "data_cutoff": "2026-11-28",
       "access_scope": "synthetic_retail_docs",
       "source_databases": [
@@ -357,7 +357,7 @@
         "retail_data/generate.py",
         "retail_data/schema.py"
       ],
-      "sha256": "a490b0498e9d4ebfd0baff44ba9e3d98329b9d754096c1029dee717636c89c2c",
+      "sha256": "3e6a611d61dd6896ff5732a7c8f9fdd04323d5533b2a72db06d4bea96f96cd9e",
       "chunk_selector": "article"
     },
     {
@@ -365,8 +365,8 @@
       "title": "Как вести базу знаний",
       "path": "about.html",
       "language": "ru",
-      "version": "1.0",
-      "updated_at": "2026-11-29",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
       "data_cutoff": "2026-11-28",
       "access_scope": "synthetic_retail_docs",
       "source_databases": [
@@ -374,7 +374,7 @@
         "retail_data_en"
       ],
       "source_files": [],
-      "sha256": "8970c0262be9e5dff07bf7a9f8d6007e36c2c7a948ed4d75642c265c97df758b",
+      "sha256": "e9c30c93f2f46e89d35e8c9245713127fad769aa5dbf0880eb91f13f6055c6db",
       "chunk_selector": "article"
     },
     {
@@ -382,8 +382,8 @@
       "title": "Сервисы Streamlit",
       "path": "applications/index.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_databases": [],
       "source_project": "company_streamlit_portal",
@@ -434,7 +434,7 @@
       ],
       "source_commit": "1251debda1edf42ac4fb02c6a66298cc460c5fce",
       "chunk_selector": "article",
-      "sha256": "deefb8be3ba0e3d1a22a4f39f6cc52b0fe8b1bc016f4892d1f653745696df972",
+      "sha256": "c8f72efe8b411783b65c89ff78ba4a91d24f86e472eeab61e7efd548f0e4be51",
       "source_file_sha256": {
         "app_main.py": "6f20cc6d2933b70863e107d6fff9af1f766d1716fe4ba515deca3ad412442c38",
         "services/ab_test_analysis.py": "777dd0895e68c3be784b405bc04890e4210001835103c3940bc489a3c6406f28",
@@ -487,8 +487,8 @@
       "title": "Главная — руководство пользователя",
       "path": "applications/home.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -503,15 +503,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "49fbf2f1131f5de9371cda2ed3957c005b6fd532eb6c14344a54449515e016b1"
+      "sha256": "68260972da53d2e5c0a4094d0afed0764eb5b8a71712b520ef3f1428b13be8af"
     },
     {
       "document_id": "confluence:applications:barcode_moving",
       "title": "Движение ШК — руководство пользователя",
       "path": "applications/barcode_moving.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -527,15 +527,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "21e6a395bbace3852b54daa2120a6d8a08d26500deb30e9f77b0415f3f119067"
+      "sha256": "e667d7fd06a53115e45befcfd774c81310eac751d9c4781752c4e2613fec859f"
     },
     {
       "document_id": "confluence:applications:stone_info",
       "title": "Сведения о камнях — руководство пользователя",
       "path": "applications/stone_info.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -551,15 +551,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "13d2ed4794ea5d305058be8fc6e74a46cb29c4a2ee7591589251138d1e4e8cf6"
+      "sha256": "7598592328d8e1512fa5dbd385ef98eb7ca1f57eee07cd53c82231efcd039651"
     },
     {
       "document_id": "confluence:applications:lfl_report",
       "title": "LFL Отчёт — руководство пользователя",
       "path": "applications/lfl_report.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -575,15 +575,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "fff2453719cf54e687c8b22dc711ba7ef043f5a6e04d2d710f074c41f2131167"
+      "sha256": "9593780a2d859e36d884ff8a06d1d79816f72472842227808eb61f7f0958dbed"
     },
     {
       "document_id": "confluence:applications:store_map",
       "title": "Карта магазинов — руководство пользователя",
       "path": "applications/store_map.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -599,15 +599,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "f435f901e2de5c6b1813aef44806fa03044571f0c428bd1167296ecf3e3733a5"
+      "sha256": "df5f5dab494a7c9c4aab9e2e64c676fae5afe85c846879d4e2736dc2e959f3fa"
     },
     {
       "document_id": "confluence:applications:marketplaces_repricer",
       "title": "Обновление цен на маркетплейсах — руководство пользователя",
       "path": "applications/marketplaces_repricer.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -623,15 +623,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "90a3c4dd3136bede4bc440b5cde7e0e05559c9988b022af6475a2604d8679bb4"
+      "sha256": "fbc317390c03387cc165170f0d7b6dcf5fe094c86dad12972c953071dd9b2747"
     },
     {
       "document_id": "confluence:applications:marketplace_order_matrix",
       "title": "Обновление матрицы заказов маркетплейсов — руководство пользователя",
       "path": "applications/marketplace_order_matrix.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -647,15 +647,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "d965509035a0525046ec273e2bb66f2085bb5bb7c2de6501fb1f4eb58f4050a7"
+      "sha256": "7b7a42f33074cb0eb5bc74c77c67dcb2172fe0ce66e3e1bfebf9f3d5152d310f"
     },
     {
       "document_id": "confluence:applications:section_access",
       "title": "Управление доступом к сервисам — руководство пользователя",
       "path": "applications/section_access.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -671,15 +671,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "e87080d9cf7ed1f757dd2eb756044d6e0743d69b9f62f5522d864baa0e6b720c"
+      "sha256": "2f8fea01eda2af7a1ce1e20516a996e30fc09ccb6956fc5c5a7b4ceae13e1b83"
     },
     {
       "document_id": "confluence:applications:znp",
       "title": "Заказы на перемещение — руководство пользователя",
       "path": "applications/znp.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -695,15 +695,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "3a8eba832ae00482fb1a206cbe3386f1e417e57951416bea208934f636802a0b"
+      "sha256": "75a8dafcf6ea0c3c6c3f3ce9f0f5f8ac0cef7f0f74bc5a359c675f3de70b6716"
     },
     {
       "document_id": "confluence:applications:staff_schedule",
       "title": "Вывод персонала — руководство пользователя",
       "path": "applications/staff_schedule.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -719,15 +719,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "9952c28447625a2605421aadd067782df3e16daf2810f1fb0e7f3a2d1114cdd6"
+      "sha256": "3b2d28840ed83a65afe26146f34fd355b4b3cef5fbe9f16571fc678450d845a7"
     },
     {
       "document_id": "confluence:applications:test",
       "title": "Тестовый сервис — руководство пользователя",
       "path": "applications/test.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -743,15 +743,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "95cce1c69b820d607a2a1813e11c9b74e5d4a20f1746af29457520b0030852ca"
+      "sha256": "9f7e3180d02718c96333dec8c319a0b0c4a327bbb1317f78a7be578e9c78a47d"
     },
     {
       "document_id": "confluence:applications:shifts_exchange_agglo",
       "title": "Биржа смен (Агломерации) — руководство пользователя",
       "path": "applications/shifts_exchange_agglo.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -767,15 +767,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "d1de4b23799e70f85f965624b4cb67727886a2f07bf6999e807a8d6ef158c75a"
+      "sha256": "b4686fb0008ebbbe43c0165b936718af0af476f7dbb22df1a0ec5cf7a0b3ef6d"
     },
     {
       "document_id": "confluence:applications:shifts_exchange_db",
       "title": "Биржа смен (База пользователей) — руководство пользователя",
       "path": "applications/shifts_exchange_db.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -791,15 +791,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "643718ebe90460781b9eba566e7615f19248b07065c752e8d02137322e8798b7"
+      "sha256": "8bf7b89327a2551554ac1380c3d073793a619e4e4ad84fe5ffe4434efdd30c0a"
     },
     {
       "document_id": "confluence:applications:hotline",
       "title": "Линия доверия сотрудников — руководство пользователя",
       "path": "applications/hotline.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -815,15 +815,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "2b7d8831b170f382c556be4c5cbf0bf3668b648924923994616bf6373e6770da"
+      "sha256": "f83fd8b42a41f941aa3e44d71bd13cedc7696d744b08293528d8f866069b59f4"
     },
     {
       "document_id": "confluence:applications:revenue_dynamics",
       "title": "Динамика выручки — руководство пользователя",
       "path": "applications/revenue_dynamics.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -839,15 +839,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "53c799400afea7a75d11a4ce6c4c8b75fcb4e017869fd41796fc4615cfac0232"
+      "sha256": "4d130e9ee1fc18aa90af80a71e22158599b49f64446f0c18aae2f70540d80aa8"
     },
     {
       "document_id": "confluence:applications:revenue_forecast",
       "title": "Прогноз выручки — руководство пользователя",
       "path": "applications/revenue_forecast.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -863,15 +863,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "8b39531add92138e1084cf8c13f86e44971c36a9d70b9330a9c3b1e0ba8c377f"
+      "sha256": "65beb1de01babac2bab373db705f6cbf72c3dd138ac9d41d15fbcc57373772a5"
     },
     {
       "document_id": "confluence:applications:shifts_exchange",
       "title": "Биржа смен — руководство пользователя",
       "path": "applications/shifts_exchange.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -889,15 +889,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "4365b12cf5f7448d3ba3158dc0778bc2721036d214afb8457e22e3e1b406766b"
+      "sha256": "43ae32fe49f9433aa3200f45bd10ebb5e40fbd31383024dafbc5bf2630305291"
     },
     {
       "document_id": "confluence:applications:checklists",
       "title": "Чек-листы — руководство пользователя",
       "path": "applications/checklists.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -913,15 +913,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "5af590fa671068023345561a2a522212c1562ff7383c798aa2d57806bf5fab63"
+      "sha256": "1fcfd8ace3408c5eff1a5778b95e4cc778c1ee70187e48a1fa1b49fbc0450cce"
     },
     {
       "document_id": "confluence:applications:order_split",
       "title": "Разбивка заказа — руководство пользователя",
       "path": "applications/order_split.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -937,15 +937,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "568394193e84102db76f4eb720fe7a96631356c1724f20b1c055b9e80c3758a6"
+      "sha256": "0ccf01766a3a6ec211b7a3ec5bc99931d72f85ed71cefbbd5c4d337bec675e93"
     },
     {
       "document_id": "confluence:applications:competitor_analogs",
       "title": "Загрузка аналогов конкурентов — руководство пользователя",
       "path": "applications/competitor_analogs.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -961,15 +961,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "77f3cceddbb912dd1e041e8eb016efee8ea07f1ad108aaaa455d492698cbab78"
+      "sha256": "c6076bcaff1824551468a7a28c2a4ee88d303d1b572412ab8ba8e03abf6ae35e"
     },
     {
       "document_id": "confluence:applications:photo_embedder",
       "title": "Вставка фото в Excel — руководство пользователя",
       "path": "applications/photo_embedder.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -985,15 +985,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "cc7c24bcce03504d20e2af5a0b1008f1a0c876cba43e953a8f357a20f118e9f7"
+      "sha256": "ed59bba5314ec0616ae55c0ec2fed7fb0221892e33e53a3a6d12c90cf718debe"
     },
     {
       "document_id": "confluence:applications:marketplace_subsort",
       "title": "Настройка подсортировки маркетплейсов — руководство пользователя",
       "path": "applications/marketplace_subsort.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -1009,15 +1009,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "a5ab8feec60851b826da66fb4c6995490e6048aeab5c757de1c4c05da79d73e0"
+      "sha256": "f0c5527a8c87c8a554c2acf143f2ca6d6c084206115969a8170ba2130fdc5993"
     },
     {
       "document_id": "confluence:applications:planogram_editor",
       "title": "Редактор планограмм — руководство пользователя",
       "path": "applications/planogram_editor.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -1033,15 +1033,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "c8f559b5312c5bc2f0bb93054bdf4d23db3c8f1ecbedfcf8400cd16fbd18a60e"
+      "sha256": "9d744c8fe114b1e3fa29fe2ee7566187d2139b7cdf5accf8d248454403964004"
     },
     {
       "document_id": "confluence:applications:personal_recommendations",
       "title": "Персональные рекомендации — руководство пользователя",
       "path": "applications/personal_recommendations.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -1057,15 +1057,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "c2ea5772fe9712b32bf91899eb2108e90e1b5b866b5a2cea419ee4960ac7bf55"
+      "sha256": "b5c7435c5fd38d6925b97f1366028482965f2231496952ef276ee0a259ebab74"
     },
     {
       "document_id": "confluence:applications:exp_personal_recommendations",
       "title": "Персональные рекомендации (Эксперименты) — руководство пользователя",
       "path": "applications/exp_personal_recommendations.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -1081,15 +1081,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "cc124d11b3d64ed168a56021946abbf223d96655301f4ead18da5dd3153880ee"
+      "sha256": "c60cf6fcd074d6a2dd140faa4ad33a3582ef479f6c8d71d29e3f8e37c6dfdc96"
     },
     {
       "document_id": "confluence:applications:secret_box",
       "title": "Содержимое секрет боксов — руководство пользователя",
       "path": "applications/secret_box.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -1105,15 +1105,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "474c6cb734cd1b9c3da599d4743a087bc4bb9c48691244136a8bc535bc670506"
+      "sha256": "fa0e4fb40f5ed1ef06da98861d55ec3a8bc4a083ca439fa1bd4f66bde4b1ed55"
     },
     {
       "document_id": "confluence:applications:manual_recommendations",
       "title": "Ручные рекомендации для сайта — руководство пользователя",
       "path": "applications/manual_recommendations.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -1129,15 +1129,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "33e0f63376f59a07ce2d74146c2ff45634bff4147462999ffe6c295988b356ea"
+      "sha256": "c04843650c3eb13b507ed9ff5f641ce4297542c9ecf120fca6ab53c7b01a97ee"
     },
     {
       "document_id": "confluence:applications:pricing_upload",
       "title": "Загрузка цен для модели ценообразования — руководство пользователя",
       "path": "applications/pricing_upload.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -1153,15 +1153,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "6691cda00ab2feed991ad58b9cfd82ba30539eb7c3b6c50523511e689895416e"
+      "sha256": "77eb1ec39a7a154384a46b2e38be32698d868f65b7603ee25bcb00274394aa3e"
     },
     {
       "document_id": "confluence:applications:ozon_revenue_forecast",
       "title": "Прогноз выручки OZON — руководство пользователя",
       "path": "applications/ozon_revenue_forecast.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -1177,15 +1177,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "4a6a4de802d58e99e12eb83b734608b3c5828af10f7834e6a335e6192fcc849d"
+      "sha256": "663f6a88b077edaeba1844de30e29915e9b71fb2c22072e95341b671f9a39430"
     },
     {
       "document_id": "confluence:applications:sms_pool_lombard",
       "title": "Пул СМС-рассылок (Ломбарды) — руководство пользователя",
       "path": "applications/sms_pool_lombard.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -1201,15 +1201,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "5de9fc45e18ad2fe678e1aad2712bec01c266af262eecfa17f3dec87392641d8"
+      "sha256": "30287cb5b31a96adc478742e268cd40e5b9b52354858054c2f9fca74cb57a7be"
     },
     {
       "document_id": "confluence:applications:sms_pool_retail",
       "title": "Пул СМС-рассылок (Розница) — руководство пользователя",
       "path": "applications/sms_pool_retail.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -1225,15 +1225,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "443d598350c1dc957610bf7728a40a7222cf96a9aee63e24445cbe0680ceabb8"
+      "sha256": "8a081db03d90349ed82deb95a9e1395097d7bf92db31fc8ee5c661fffd7a5d2d"
     },
     {
       "document_id": "confluence:applications:sms_model_retail",
       "title": "Uplift-модели рассылок (Розница) — руководство пользователя",
       "path": "applications/sms_model_retail.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -1249,15 +1249,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "4343cf88e2ceca4ab7d5e2ef9e5720960499d32c186e51f59ca99deefbfd19f2"
+      "sha256": "097c35296799ef6043da76fadaa0cc7ca070180ce164be670cf5effac8d1c398"
     },
     {
       "document_id": "confluence:applications:ab_test_analysis",
       "title": "Анализ A/B-тестов рассылок — руководство пользователя",
       "path": "applications/ab_test_analysis.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -1273,15 +1273,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "e4a9a23ad045d02881f4fc098c106b374e377bf06ce687517b93a7ae213502f2"
+      "sha256": "4abfab0fc67e4c52527a5b69cafb22731542f3b0e58e2b17be0fbb2a1d7e7ce8"
     },
     {
       "document_id": "confluence:applications:sms_data_upload",
       "title": "Загрузка данных для СМС-рассылок — руководство пользователя",
       "path": "applications/sms_data_upload.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -1297,15 +1297,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "e4b4e94dc9a6c996edbae89e098150acd7f4c256bd462878e3a07a70635523c6"
+      "sha256": "f9a510e7991aaebb3aaed20f19a3bc592afeb38ce32b27789d3facfdacc8f51a"
     },
     {
       "document_id": "confluence:applications:usage_monitoring",
       "title": "Мониторинг сервисов — руководство пользователя",
       "path": "applications/usage_monitoring.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -1321,15 +1321,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "6e781b5d3ed4aa1f644de0e95f92026a81bdaa3af19f6712fb3e8e4d7a105b52"
+      "sha256": "2892e94f66d944370303e6e85955fc7b25a4837ac97a2aaf05ce6578b20e1f33"
     },
     {
       "document_id": "confluence:applications:data_quality",
       "title": "Качество и свежесть данных — руководство пользователя",
       "path": "applications/data_quality.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -1345,15 +1345,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "f4e501b9d2920fc9bf9ff6466eee5b187f39cbcc90815744e1ee874f0207db75"
+      "sha256": "cab6c2343a3dad234f084be20a9cfac773f264ff69607caa42e72e282a726f76"
     },
     {
       "document_id": "confluence:applications:store_assistant",
       "title": "Помощник руководителя магазина — руководство пользователя",
       "path": "applications/store_assistant.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -1369,15 +1369,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "1aad04aebc8a1c4721de2938455b1734c978a9103879c85b692a577ebeb03baa"
+      "sha256": "3f1e73f03c072a3bac9857560d1491c136c6beaa54ad458b88b9b837c4bcea41"
     },
     {
       "document_id": "confluence:applications:recsys_monitoring",
       "title": "Мониторинг рекомендаций — руководство пользователя",
       "path": "applications/recsys_monitoring.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -1393,15 +1393,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "ba886ba9b130325318aee291334265f43781d44df53bc75c421a495f49b28291"
+      "sha256": "79b6cda3cace4f9053758a538f173c513307c7f869935fafa8f5b0e1c62cc99b"
     },
     {
       "document_id": "confluence:applications:gold_assistant_bot_monitoring",
       "title": "Мониторинг Telegram-бота — руководство пользователя",
       "path": "applications/gold_assistant_bot_monitoring.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -1417,15 +1417,15 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "80e66dbb54cdb0d7bbcdeab77f38a5fca43591233acb9b94b56ec041d583f112"
+      "sha256": "417611a8f40677d8769d11fb0a298e9b1c095f6729bbfd27cc402cdeddb15580"
     },
     {
       "document_id": "confluence:applications:article_speed",
       "title": "Скорость продаж артикулов — руководство пользователя",
       "path": "applications/article_speed.html",
       "language": "ru",
-      "version": "1.1",
-      "updated_at": "2026-11-29",
+      "version": "1.1.1",
+      "updated_at": "2026-11-30",
       "access_scope": "company_applications_docs",
       "source_project": "company_streamlit_portal",
       "source_files": [
@@ -1441,7 +1441,117 @@
       },
       "review_depth": "Static UI/control extraction plus application-specific workflows; Shift Exchange additionally reviewed against database methods. Runtime and unspecified role policies not verified.",
       "chunk_selector": "article",
-      "sha256": "45c7d958af1db895cd0fc769ae5dc4b0fd2d8921a931a34263e462411b12882b"
+      "sha256": "b35c4a072379940cb939b3566152eaf04eb7e4e2bcc76707faf278452d1e7c3b"
+    },
+    {
+      "document_id": "confluence:motivation:index",
+      "title": "Мотивация сотрудников розницы",
+      "path": "motivation/index.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "synthetic_retail_docs",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [
+        "retail_data/generate.py",
+        "retail_data/schema.py"
+      ],
+      "chunk_selector": "article",
+      "content_status": "synthetic_policy",
+      "policy_version": "1.0",
+      "sha256": "04bc173708a0b614e3abed656b1fb5a4390aa33d56fa2acecfbc2484eb5b2eb3"
+    },
+    {
+      "document_id": "confluence:motivation:rules",
+      "title": "Общие правила мотивации",
+      "path": "motivation/rules.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "synthetic_retail_docs",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [
+        "retail_data/generate.py",
+        "retail_data/schema.py"
+      ],
+      "chunk_selector": "article",
+      "content_status": "synthetic_policy",
+      "policy_version": "1.0",
+      "sha256": "d92865408dda55eaaa931cb1e4d5600c7b74f312b5524e04573c82694e622db8"
+    },
+    {
+      "document_id": "confluence:motivation:seller",
+      "title": "Мотивация продавца-консультанта",
+      "path": "motivation/seller.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "synthetic_retail_docs",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [
+        "retail_data/generate.py",
+        "retail_data/schema.py"
+      ],
+      "chunk_selector": "article",
+      "content_status": "synthetic_policy",
+      "policy_version": "1.0",
+      "sha256": "dfdc8cb895a86c96796df59610ec5f797410cb8b35b7f4ac7fd6672ce98a7fee"
+    },
+    {
+      "document_id": "confluence:motivation:senior-seller",
+      "title": "Мотивация старшего продавца",
+      "path": "motivation/senior-seller.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "synthetic_retail_docs",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [
+        "retail_data/generate.py",
+        "retail_data/schema.py"
+      ],
+      "chunk_selector": "article",
+      "content_status": "synthetic_policy",
+      "policy_version": "1.0",
+      "sha256": "f0c21206169cdbe8cf28096247b0366dca4ca310442b58d771be92226c259eb2"
+    },
+    {
+      "document_id": "confluence:motivation:store-director",
+      "title": "Мотивация директора магазина",
+      "path": "motivation/store-director.html",
+      "language": "ru",
+      "version": "1.1",
+      "updated_at": "2026-11-30",
+      "data_cutoff": "2026-11-28",
+      "access_scope": "synthetic_retail_docs",
+      "source_databases": [
+        "retail_data_ru",
+        "retail_data_en"
+      ],
+      "source_files": [
+        "retail_data/generate.py",
+        "retail_data/schema.py"
+      ],
+      "chunk_selector": "article",
+      "content_status": "synthetic_policy",
+      "policy_version": "1.0",
+      "sha256": "bffd083e8fcf8972ec1073a756268483f56aa7c40837f79b805620880ba7f570"
     }
   ]
 }
